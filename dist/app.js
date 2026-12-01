@@ -392,10 +392,66 @@ if ('IntersectionObserver' in window) {
 }
 document.addEventListener('visibilitychange', () => root.classList.toggle('page-hidden', document.hidden));
 
+const languageToggle = $('#language');
+const languageMenu = $('#language-options');
+const languageChoices = [...languageMenu.children];
+const languageCurrent = $('.language-current');
+
+function setLanguageMenu(open, restoreFocus = false) {
+  languageMenu.hidden = !open;
+  languageToggle.setAttribute('aria-expanded', String(open));
+  if (open) {
+    setMenu(false);
+    languageChoices.find(choice => choice.lang === language).focus();
+  } else if (restoreFocus) {
+    languageToggle.focus();
+  }
+}
+
+languageToggle.addEventListener('click', () => setLanguageMenu(languageMenu.hidden, true));
+languageToggle.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+  event.preventDefault();
+  setLanguageMenu(true);
+});
+languageMenu.addEventListener('keydown', event => {
+  if (event.key === 'Tab' || event.key === 'Escape') {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    setLanguageMenu(false, true);
+    return;
+  }
+  const current = languageChoices.indexOf(document.activeElement);
+  let next;
+  switch (event.key) {
+    case 'ArrowDown': next = (current + 1) % languageChoices.length; break;
+    case 'ArrowUp': next = (current + languageChoices.length - 1) % languageChoices.length; break;
+    case 'Home': next = 0; break;
+    case 'End': next = languageChoices.length - 1; break;
+    default: return;
+  }
+  event.preventDefault();
+  languageChoices[next].focus();
+});
+const languagePicker = languageToggle.parentElement;
+document.addEventListener('pointerdown', event => {
+  if (!languageMenu.hidden && !languagePicker.contains(event.target)) setLanguageMenu(false);
+});
+languagePicker.addEventListener('focusout', event => {
+  if (!languageMenu.hidden && event.relatedTarget && !languagePicker.contains(event.relatedTarget)) setLanguageMenu(false);
+});
+
 function setLanguage(value) {
   language = value;
   root.lang = value;
-  $('#language').value = value;
+  const selected = languageChoices.find(choice => choice.lang === value);
+  languageChoices.forEach(choice => choice.setAttribute('aria-checked', String(choice === selected)));
+  languageCurrent.lang = value;
+  languageCurrent.textContent = selected.dataset.short ?? selected.textContent;
+  languageToggle.setAttribute('aria-label', translated(ui.language) + ', ' + selected.textContent);
+  languageMenu.setAttribute('aria-label', translated(ui.language));
   $$('[data-t]').forEach(node => {
     const key = node.dataset.t;
     if (language === 'en') node.innerHTML = english.get(key);
@@ -405,7 +461,6 @@ function setLanguage(value) {
     node.placeholder = phrase(node.dataset.placeholder, 'Site location, project stage or target handover');
   });
   menu.setAttribute('aria-label', translated(ui.menu));
-  $('#language').setAttribute('aria-label', translated(ui.language));
   $('#assistant-close').setAttribute('aria-label', translated(ui.closeAnswers));
   $('.close').setAttribute('aria-label', translated(ui.closeDetails));
   trigger.setAttribute('aria-label', phrase('quickAnswers'));
@@ -423,12 +478,15 @@ let preferredLanguage = 'en';
 try {
   preferredLanguage = localStorage.getItem('everpower-language') ?? 'en';
 } catch {}
-setLanguage(['en', 'ta', 'hi'].includes(preferredLanguage) ? preferredLanguage : 'en');
-$('#language').addEventListener('change', event => {
-  setLanguage(event.target.value);
-  try {
-    localStorage.setItem('everpower-language', language);
-  } catch {}
-});
+setLanguage(languageChoices.some(choice => choice.lang === preferredLanguage) ? preferredLanguage : 'en');
+languageChoices.forEach(choice => choice.addEventListener('click', () => {
+  if (choice.lang !== language) {
+    setLanguage(choice.lang);
+    try {
+      localStorage.setItem('everpower-language', language);
+    } catch {}
+  }
+  setLanguageMenu(false, true);
+}));
 root.classList.add('js');
 
