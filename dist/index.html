@@ -16,6 +16,7 @@
   <script src="ambient-grid.js" defer></script>
   <script src="content.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="hero-tower.js" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -75,19 +76,25 @@
           </div>
           <p class="reach"><svg aria-hidden="true"><use href="#i-globe"></use></svg><span data-t="reach">Based in Erode. Working across India and internationally.</span></p>
         </div>
-        <figure class="hero-visual">
-          <div class="plant-image">
-            <img class="factory-photo" src="assets/facility.webp" alt="" width="1536" height="1024" fetchpriority="high">
-            <svg class="plant-flow" viewBox="0 0 520 420" preserveAspectRatio="none" aria-hidden="true">
-              <path class="flow-base" d="M-20 401 217 401 300 234 362 234 430 143 548 143"/>
-              <path class="flow-bright" pathLength="100" d="M-20 401 217 401 300 234 362 234 430 143 548 143"/>
-              <path class="flow-base water" d="M-12 368h118l83-57h94l47-57h224"/>
-              <path class="flow-bright water" pathLength="100" d="M-12 368h118l83-57h94l47-57h224"/>
-              <circle cx="300" cy="234" r="4"/><circle cx="430" cy="143" r="4"/><circle class="water" cx="189" cy="311" r="4"/>
-            </svg>
-            <span class="plant-corner" aria-hidden="true"></span>
+        <figure class="hero-visual" id="hero-tower" aria-labelledby="tower-caption">
+          <div class="tower-scene" id="tower-scene">
+            <canvas aria-hidden="true"></canvas>
+            <ol class="sr-only" aria-label="Building levels">
+              <li data-t="towerUtilities">Shared utilities</li>
+              <li data-t="towerWarehouse">Warehousing</li>
+              <li data-t="towerManufacturing">Manufacturing</li>
+              <li data-t="towerRetail">Large retail</li>
+              <li data-t="towerMall">Shopping mall</li>
+              <li data-t="towerOffice">Corporate &amp; IT</li>
+              <li data-t="towerRoof">Rooftop services</li>
+            </ol>
           </div>
-          <figcaption><span data-t="plantCaption">Industrial facility concept</span><span class="plant-legend"><span data-t="legendPower">Electrical</span><span data-t="legendCooling">Cooling</span></span></figcaption>
+          <figcaption>
+            <div><span id="tower-caption" data-t="towerCaption">Living architecture model</span><span class="tower-legend"><span data-t="legendPower">Electrical</span><span data-t="towerWater">Water</span></span></div>
+            <button class="tower-toggle" type="button" aria-expanded="false" aria-controls="tower-scene" data-motion-region>
+              <span data-t="towerExpand">Expand building</span><span data-t="towerAssemble" hidden>Assemble building</span>
+            </button>
+          </figcaption>
         </figure>
       </div>
     </section>
