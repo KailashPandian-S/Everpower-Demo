@@ -25,6 +25,7 @@ The placement is a design judgment based on the buyer brief. It has not been mea
 - **A14 and A15** informed the service-card lift and CTA light sweep. These respond to interaction so they draw attention during a decision.
 - **A55** informed the furnished utility plan, with an industrial view by default and matching views for commercial and residential visitors.
 - The client strip rolls automatically during normal viewing. Visitors who enable reduced motion see the seven logos in a static grid.
+- The approved Ambient Energy Grid replaces the hero and contact grid patterns and continues behind the dark sections. The reference CSS and Canvas script are in ambient-grid.css and ambient-grid.js. index.html loads both, and styles.css clears the opaque section backgrounds that covered the grid. The white client strip and opaque content panels preserve their existing surfaces.
 - The factory image came from the built-in image generator. The brief specified a photorealistic, amber-lit industrial aisle with electrical panels, warehouse shelving and polished concrete, without people, logos or text. It is labeled as a concept on the site.
 
 ## Launch configuration
@@ -39,3 +40,5 @@ The placement is a design judgment based on the buyer brief. It has not been mea
 ## Verification
 
 Local Chromium checks covered desktop and mobile, layout at 320–1440 pixels in all three languages, upward reel motion and its loop point, reduced motion, mobile navigation, service dialogs, utility controls, workflow panels, inquiry validation and WhatsApp/email draft contents. No test inquiry was sent.
+
+Ambient grid integration passed Chromium checks at 1440×900 and 390×844. The reduced-motion canvas matched the supplied preview pixel for pixel at both sizes. Checks covered a single fixed canvas, resizing, DPR capped at 2, hidden-tab pause and resume, scroll navigation, contact draft creation, and teardown. On the test machine, p95 Canvas draw time was 10 ms at the desktop size and 6 ms at the mobile size.

@@ -56,8 +56,7 @@ option { background-color: var(--surface); color: var(--ink); }
 .header-cta { border-color: #ffd44765; color: var(--gold); min-height: 41px; padding: 8px 15px; }
 .header-cta:hover { background: var(--gold); color: var(--bg); }
 .menu { display: none; }
-.hero { position: relative; isolation: isolate; padding-block: clamp(50px, 6.1vw, 95px) clamp(43px, 5vw, 76px); background: radial-gradient(ellipse at 77% 8%, #392f1e 0%, transparent 59%), var(--bg); }
-.hero::before, .contact::before { content: ""; pointer-events: none; position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(90deg,#a48b5622 1px,transparent 1px),linear-gradient(#a48b5622 1px,transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(116deg,transparent 4%,#0009 60%,#000); }
+.hero { padding-block: clamp(50px, 6.1vw, 95px) clamp(43px, 5vw, 76px); }
 .hero-layout { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(22px, 4vw, 65px); }
 .hero-copy { min-width: 0; container-type: inline-size; }
 .hero .eyebrow { display: flex; gap: 10px; align-items: center; margin-bottom: 19px; }
@@ -111,7 +110,7 @@ html:not(.js) :is(.inquiry,.assistant-trigger,.process-layout,.sector-choices,.s
 .service h3 { margin-bottom: 8px; font-size: clamp(1.05rem, 1.62vw, 1.43rem); }
 .service p { font-size: .88rem; line-height: 1.52; color: var(--muted); margin-bottom: 13px; }
 .service small { color: var(--gold); font-size: .8rem; margin-top: auto; }
-.sector-section { background: radial-gradient(ellipse at 67% 25%,#262924,transparent 65%),#131517; border-block: 1px solid var(--line); }
+.sector-section { border-block: 1px solid var(--line); }
 .sector-layout { display: grid; grid-template-columns: .83fr 1.17fr; align-items: center; gap: clamp(30px,6vw,100px); }
 .sector-copy h2 { font-size: clamp(2.35rem,4.4vw,4rem); max-width: 15ch; margin-bottom: 25px; }
 .choices { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -156,8 +155,7 @@ html:not(.js) :is(.inquiry,.assistant-trigger,.process-layout,.sector-choices,.s
 .process-detail p:not(.eyebrow) { color: #cbc9c1; max-width: 42ch; }
 .step-output { padding-top: 15px; margin-top: 19px; border-top: 1px solid #ffffff26; font-size: .91rem; }
 @keyframes rise-in { from { opacity: .4; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
-.contact { position: relative; isolation: isolate; border-top: 1px solid #4c432d; background: radial-gradient(ellipse at 18% 8%,#392d1b,transparent 64%),#171615; }
-.contact::before { mask-image: linear-gradient(110deg,#000 0%,transparent 55%); }
+.contact { border-top: 1px solid #4c432d; }
 .contact-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px,7vw,100px); align-items: start; }
 .contact-copy > p:not(.eyebrow) { margin: 16px 0 25px; }
 .contact-links { display: grid; gap: 6px; width: fit-content; }

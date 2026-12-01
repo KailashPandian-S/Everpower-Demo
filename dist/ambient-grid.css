@@ -1,0 +1,33 @@
+/* Mount the background as a direct child of body. Keep opaque section fills
+   only where intentionally required. Do not change existing page layout. */
+body {
+  isolation: isolate;
+  background-color: #101113;
+}
+.everpower-ambient-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #101113;
+  pointer-events: none;
+  user-select: none;
+}
+.everpower-ambient-grid canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.everpower-ambient-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #101113dc, #10111380 40%, #10111315 75%, transparent);
+  pointer-events: none;
+}
+/* Extra content protection for narrow screens. */
+@media (max-width: 600px) {
+  .everpower-ambient-grid::after {
+    background: linear-gradient(90deg, #101113e0, #10111399 65%, #10111340);
+  }
+}
