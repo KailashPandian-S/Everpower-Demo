@@ -17,6 +17,12 @@
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <filter id="logo-on-dark" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.63 -1.32 -.16 0 .76" result="shadow-mask"/>
+      <feFlood flood-color="#f5eee2" result="lift-color"/>
+      <feComposite in="lift-color" in2="shadow-mask" operator="in" result="lift"/>
+      <feComposite in="lift" in2="SourceGraphic" operator="atop"/>
+    </filter>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></symbol>
     <symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM4 11h8V3m0 8v5m0 1h8m-13 1h2"/></symbol>
     <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2c-4 6-7 9-7 13a7 7 0 0 0 14 0c0-4-3-7-7-13Zm-3 14a3 3 0 0 0 3 3"/></symbol>
@@ -85,13 +91,13 @@
       <div class="wrap client-row">
         <h2 class="client-label" id="clients-title" data-t="trusted">Trusted by</h2>
         <ul class="marquee" role="list">
-          <li><span class="client-logo kannaki" role="img" aria-label="Thindal Kannaki"></span></li>
-          <li><span class="client-logo anandhaas" role="img" aria-label="Shree Anandhaas"></span></li>
-          <li><span class="client-logo lakish" role="img" aria-label="La Kish Bakes and Cakes"></span></li>
-          <li><span class="client-logo atrium" role="img" aria-label="Hotel Atrium"></span></li>
-          <li><span class="client-logo turmeric" role="img" aria-label="Turmeric"></span></li>
-          <li><span class="client-logo blueleaf" role="img" aria-label="Blueleaf Projects Pvt Ltd"></span></li>
-          <li><span class="client-logo malar" role="img" aria-label="Malar"></span></li>
+          <li><img class="client-logo" src="assets/clients/thindal-kannaki.png" alt="Thindal Kannaki" width="225" height="190"></li>
+          <li><img class="client-logo" src="assets/clients/shree-anandhaas.png" alt="Shree Anandhaas" width="316" height="75"></li>
+          <li><img class="client-logo lift-logo" src="assets/clients/la-kish.png" alt="La Kish Bakes and Cakes" width="346" height="107"></li>
+          <li><img class="client-logo lift-logo" src="assets/clients/hotel-atrium.png" alt="Hotel Atrium" width="292" height="238"></li>
+          <li><img class="client-logo" src="assets/clients/turmeric.png" alt="Turmeric" width="301" height="67"></li>
+          <li><img class="client-logo lift-logo" src="assets/clients/blueleaf-projects.png" alt="Blueleaf Projects Pvt Ltd" width="358" height="110"></li>
+          <li><img class="client-logo" src="assets/clients/malar.png" alt="Malar" width="175" height="241"></li>
         </ul>
       </div>
     </section>

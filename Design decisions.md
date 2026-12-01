@@ -9,7 +9,7 @@ Commercial owners need to coordinate fit-out work around opening day. Industrial
 | Section | Buyer question | Design decision |
 | --- | --- | --- |
 | Hero | Can this team handle my project? | The rotating slogan introduces early planning and load-based design. The service description and consultation button stay in place so buyers can understand the offer or act immediately. |
-| Client logos | Have other businesses worked with them? | Seven marks from Everpower’s own client sheet follow the hero. “Trusted by” identifies the relationship without implying a satisfaction survey. The white strip preserves the supplied artwork and separates the proof from the offer. |
+| Client logos | Have other businesses worked with them? | Seven transparent logos copied from Everpower’s client sheet follow the hero. “Trusted by” identifies the relationship. The charcoal strip matches the surrounding page, while the darkest marks are brightened for display. The saved PNGs retain the original colors. |
 | Services | Do they cover my scope? | Five short descriptions reveal technical detail on demand. A visitor can compare divisions without working through five long descriptions. |
 | Sectors and utility plan | Do they understand a site like mine? | Industrial, commercial and residential controls change both the written scope and the schematic. Lighting, equipment and utility paths make coordination easier to picture. The chosen sector carries into the inquiry. |
 | Workflow | How will they reduce the risk of rework or surprises? | The five stages describe the decisions and outputs a project team can review, including an itemized BOQ, a schedule and testing records. The schedule description explains where the internal project app contributes. |
