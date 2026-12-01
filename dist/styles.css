@@ -80,18 +80,21 @@ option { background-color: var(--surface); color: var(--ink); }
 .intro { color: #d5d4cf; font-size: clamp(1rem, 1.45vw, 1.18rem); max-width: 33rem; margin: 22px 0 28px; }
 .reach { display: flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--muted); font-size: .86rem; }
 .reach svg { color: var(--gold); flex: 0 0 auto; }
-.hero-visual { min-width: 0; border: 1px solid #65574177; border-radius: 8px; position: relative; }
+.hero-visual { min-width: 0; }
 .tower-scene { position: relative; height: clamp(440px,41vw,555px); touch-action: pan-y pinch-zoom; }
 .tower-scene.is-near { cursor: pointer; }
 .tower-scene canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-.hero-visual figcaption { display: flex; gap: 8px 12px; justify-content: space-between; align-items: center; padding: 9px 14px; border-top: 1px solid #65574166; border-radius: 0 0 7px 7px; background: #151515d9; color: #e0ddcf; font-size: .84rem; }
-#tower-caption { display: block; font-weight: 600; }
-.tower-legend { display: flex; gap: 10px; color: var(--muted); }
+.hero-visual figcaption { display: flex; flex-wrap: wrap; gap: 5px 14px; justify-content: space-between; align-items: center; padding: 2px 0 0; color: #e0ddcf; font-size: .84rem; }
+.tower-meta { display: grid; gap: 2px; }
+#tower-caption { font-weight: 650; }
+.tower-legend { display: flex; gap: 12px; color: var(--muted); font-size: .8rem; }
 .tower-legend span { display: flex; align-items: center; gap: 5px; }
 .tower-legend span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 .tower-legend span + span::before { background: var(--water); }
-.tower-toggle { min-height: 38px; padding: 6px 10px; border: 1px solid #8f763b; border-radius: 4px; background: #262217; color: var(--gold); line-height: 1.2; font-weight: 600; text-align: center; }
-.tower-toggle:hover { border-color: var(--gold); background: #342b17; }
+.tower-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 6px 4px; border: 0; background: transparent; color: var(--gold); line-height: 1.3; font-weight: 700; text-align: start; }
+.tower-toggle:hover { color: #ffe58d; text-decoration: underline; text-underline-offset: 4px; }
+.tower-toggle-icon { width: 10px; height: 10px; flex: none; background: linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat, linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat; }
+.tower-toggle[aria-expanded="true"] .tower-toggle-icon { background-size: 100% 1px, 0 0; }
 html:not(.js) #hero-tower { display: none; }
 @keyframes current { to { stroke-dashoffset: -100; } }
 .clients { background: #fff; color: #202125; border-block: 1px solid #dedbce; }
@@ -258,7 +261,7 @@ dialog ul { margin: 14px 0 24px; padding-left: 21px; }
   .hero { padding-block: 35px 28px; }
   .hero-layout { gap: 24px; }
   .hero .eyebrow { font-size: .77rem; }
-  .hero-visual figcaption { padding: 8px 9px; flex-wrap: wrap; font-size: .8rem; }
+  .hero-visual figcaption { font-size: .8rem; }
   .reach { font-size: .8rem; }
   .button { min-height: 47px; padding-inline: 13px; }
   .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }

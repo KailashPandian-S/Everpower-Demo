@@ -17,7 +17,7 @@
   const width = 10;
   const depth = 7;
   const floorHeight = 1.65;
-  const floorGap = 2.45 * 0.65;
+  const floorGap = 1.2;
   const entryHold = 2.65;
   const entryEnd = 5.1;
   const outerDistance = 95;
@@ -228,11 +228,12 @@
     tiltX += ((near && !still ? clamp(pointer.x / w) - .5 : 0) - tiltX) * easing;
     tiltY += ((near && !still ? clamp(pointer.y / h) - .5 : 0) - tiltY) * easing;
 
-    const labelRoom = w > 430 ? 112 : 84;
+    const labelRoom = w > 430 ? 106 : w < 340 ? 76 : 88;
     const fullHeight = 6 * (floorHeight + floorGap) + 6.1;
-    const scale = Math.max(1, Math.min((w - labelRoom - 22) / 13.4, (h - 62) / fullHeight));
-    const centerX = (w - labelRoom + 8) * .5;
-    const centerY = h - 28 - 2.9 * scale;
+    const scale = Math.max(1, Math.min((w - labelRoom - 12) / 13.4, (h - 40) / fullHeight));
+    const centerX = (w - labelRoom + 5) * .5;
+    const centerY = h - 20 - 2.9 * scale;
+    const labelX = Math.min(w - labelRoom + 5, centerX + 6.4 * scale + 22);
     const angle = .70 + tiltX * .10;
     const pitch = .42 + tiltY * .06;
     const sin = Math.sin(angle);
@@ -424,19 +425,18 @@
       if (expansion > .35) {
         context.globalAlpha = reveal * smooth((expansion - .35) / .45);
         const [x, y] = project(width, 0, z + .4);
-        const labelX = w - labelRoom + 4;
         context.beginPath();
-        context.moveTo(x, y);
-        context.lineTo(labelX - 5, y);
-        context.strokeStyle = '#b8a26866';
+        context.moveTo(Math.max(x + 3, labelX - 19), y);
+        context.lineTo(labelX - 6, y);
+        context.strokeStyle = '#d9bd7680';
         context.lineWidth = .7;
         context.stroke();
         context.fillStyle = '#d9bd76';
-        context.font = '600 9px Arial, sans-serif';
+        context.font = '700 9.5px Inter, Arial, sans-serif';
         context.fillText(index === 0 ? 'B1' : index === 6 ? 'RF' : '0' + index, labelX, y - 5);
         context.fillStyle = '#d5dcd3';
-        context.font = '10px Arial, sans-serif';
-        context.fillText(labels[index].textContent, labelX, y + 8, labelRoom - 10);
+        context.font = '11px Inter, Arial, sans-serif';
+        context.fillText(labels[index].textContent, labelX, y + 9, w - labelX - 3);
       }
       context.globalAlpha = 1;
     });
