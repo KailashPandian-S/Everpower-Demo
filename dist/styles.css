@@ -89,15 +89,14 @@ option { background-color: var(--surface); color: var(--ink); }
 .plant-legend span { display: flex; align-items: center; gap: 5px; }
 .plant-legend span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 .plant-legend span + span::before { background: var(--water); }
-.clients { background: linear-gradient(90deg, #20201d, #252525 48%, #1c1d20); color: var(--ink); border-block: 1px solid #393833; }
+.clients { background: #fff; color: #202125; border-block: 1px solid #dedbce; }
 .client-row { display: grid; grid-template-columns: 145px minmax(0,1fr); gap: 20px; align-items: center; min-height: 112px; }
-.client-label { padding-block: 9px; border-right: 1px solid #555148; font-size: 1.16rem; font-weight: 700; letter-spacing: -.035em; }
+.client-label { padding-block: 9px; border-right: 1px solid #d9d6cf; font-size: 1.16rem; font-weight: 700; letter-spacing: -.035em; }
 .marquee { --logo-row-height: 85px; --logo-max-width: 132px; position: relative; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr)); list-style: none; padding: 0; margin: 0; }
 .marquee li { height: var(--logo-row-height); display: grid; place-items: center; }
 .marquee.is-rolling { display: block; height: var(--logo-row-height); overflow: hidden; overflow: clip; }
 .marquee.is-rolling li { position: absolute; top: 0; left: 0; width: max-content; max-width: var(--logo-max-width); }
 .client-logo { display: block; width: auto; height: auto; max-width: min(100%, var(--logo-max-width)); max-height: 64px; object-fit: contain; }
-.lift-logo { filter: url("#logo-on-dark"); }
 html:not(.js) :is(.inquiry,.assistant-trigger,.process-layout,.sector-choices,.system-choices,.utility) { display: none; }
 [data-motion-region]:not(.in-view) .flow-bright, [data-motion-region]:not(.in-view) .system-current, [data-motion-region]:not(.in-view) .slogan-track, .page-hidden .flow-bright, .page-hidden .system-current, .page-hidden .slogan-track { animation-play-state: paused; }
 .section-heading { display: grid; grid-template-columns: 1.3fr .7fr; gap: 36px; align-items: end; margin-bottom: 38px; }
