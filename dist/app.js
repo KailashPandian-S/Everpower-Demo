@@ -50,7 +50,6 @@ let system = 'all';
 let activeStep = 0;
 let activeService = null;
 let activeQuestion = null;
-let paused = false;
 let channel = null;
 const english = new Map($$('[data-t]').map(node => [node.dataset.t, node.innerHTML]));
 
@@ -316,21 +315,62 @@ $('#service-contact').addEventListener('click', () => {
   $('#contact').focus({ preventScroll: true });
 });
 
-const marquee = $('.marquee-track');
-const logos = $('.logo-set').cloneNode(true);
-logos.setAttribute('aria-hidden', 'true');
-marquee.append(logos);
-const motionToggle = $('#motion-toggle');
-function updateMotionLabel() {
-  motionToggle.textContent = paused ? phrase('resume', 'Resume motion') : phrase('pause', 'Pause motion');
-  motionToggle.setAttribute('aria-pressed', String(paused));
+const marquee = $('.marquee');
+const logoItems = [...marquee.children];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let logoAnimations = [];
+let marqueeWidth = 0;
+
+function updateMarquee() {
+  const width = marquee.clientWidth;
+  if (width === marqueeWidth && !reduceMotion.matches && logoAnimations.length) return;
+
+  const previousTiming = logoAnimations[0]?.effect.getComputedTiming();
+  const phase = previousTiming?.progress;
+  logoAnimations.forEach(animation => animation.cancel());
+  logoAnimations = [];
+  marqueeWidth = width;
+
+  const logoWidths = logoItems.map(item => item.firstElementChild.offsetWidth);
+  const widest = Math.max(...logoWidths);
+  const edge = 5;
+  const canRoll = !reduceMotion.matches && width > widest + 2 * edge && typeof marquee.animate === 'function';
+  marquee.classList.toggle('is-rolling', canRoll);
+  if (!canRoll) return;
+
+  const minimumSpacing = 143;
+  const pixelsPerSecond = 43;
+  const travel = Math.max(width + widest + 2 * edge, logoItems.length * minimumSpacing);
+  const duration = travel * 1000 / pixelsPerSecond;
+  const start = width + widest / 2 + edge;
+  const firstOffset = phase == null ? start - Math.min(70, width / 2) : phase * travel;
+
+  logoAnimations = logoItems.map((item, index) => {
+    const half = logoWidths[index] / 2;
+    // Fade the whole mark while both edges still fit inside the strip.
+    const reveal = start - (width - half - edge);
+    const conceal = start - (half + edge);
+    const fade = Math.min(10, (conceal - reveal) / 2);
+    const positions = [0, reveal, reveal + fade, conceal - fade, conceal, travel];
+    const keyframes = positions.map((distance, frame) => ({
+      transform: 'translateX(' + (start - half - distance) + 'px)',
+      opacity: frame === 2 || frame === 3 ? 1 : 0,
+      offset: distance / travel
+    }));
+    const animation = item.animate(keyframes, { duration, iterations: Infinity });
+    const offset = (firstOffset + travel - index * travel / logoItems.length) % travel;
+    animation.currentTime = offset / travel * duration;
+    return animation;
+  });
 }
-motionToggle.addEventListener('click', () => {
-  paused = !paused;
-  root.classList.toggle('motion-paused', paused);
-  if (!paused) $('.marquee').scrollLeft = 0;
-  updateMotionLabel();
-});
+
+updateMarquee();
+reduceMotion.addEventListener('change', updateMarquee);
+if ('ResizeObserver' in window) {
+  new ResizeObserver(updateMarquee).observe(marquee);
+} else {
+  window.addEventListener('resize', updateMarquee);
+}
 
 if ('IntersectionObserver' in window) {
   const visibility = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -370,7 +410,6 @@ function setLanguage(value) {
   $('.close').setAttribute('aria-label', translated(ui.closeDetails));
   trigger.setAttribute('aria-label', phrase('quickAnswers'));
   [...fields].forEach(field => field.setCustomValidity(''));
-  updateMotionLabel();
   renderServices();
   renderDialog();
   renderSector();
