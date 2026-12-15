@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <script>
+    (() => {
+      if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
+
+      // Reset refreshes before the browser restores a section or saved scroll position.
+      const restoration = history.scrollRestoration;
+      history.scrollRestoration = 'manual';
+      if (location.hash) {
+        const url = new URL(location.href);
+        url.hash = '';
+        history.replaceState(history.state, '', url);
+      }
+
+      addEventListener('pageshow', () => {
+        requestAnimationFrame(() => {
+          scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          history.scrollRestoration = restoration;
+        });
+      }, { once: true });
+    })();
+  </script>
+  <title>Everpower Electric | MEPF, Turnkey &amp; Automation</title>
+  <meta name="description" content="Everpower Electric delivers MEPF consulting and turnkey contracting across India and internationally. Our services cover mechanical, electrical, plumbing, fire protection and building automation.">
+  <meta property="og:title" content="Everpower Electric | Engineered before it’s built">
+  <meta property="og:description" content="MEPF consulting, turnkey execution, and automation for homes and buildings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/why-everpower.css">
+  <link rel="stylesheet" href="css/ambient-grid.css">
+  <link rel="stylesheet" href="css/process-scene.css">
+  <link rel="stylesheet" href="css/fire-protection-animation.css">
+  <link rel="stylesheet" href="css/automation.css">
+  <script src="js/ambient-grid.js" defer></script>
+  <script src="js/content.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/process-scene.js" defer></script>
+  <script src="js/why-everpower.js" defer></script>
+  <script src="js/hero-tower.js" defer></script><script src="js/automation.js" defer></script>
+  <script src="js/fire-protection-animation.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <filter id="client-logo-edge" color-interpolation-filters="sRGB">
+      <!-- Select pale pixels near the transparent edge and gently reduce their coverage. -->
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .85 2.6 .55 0 -3.1" result="pale"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation=".55" result="coverage"/>
+      <feComponentTransfer in="coverage" result="edge">
+        <feFuncA type="table" tableValues=".72 .72 .54 .20 0"/>
+      </feComponentTransfer>
+      <feComposite in="pale" in2="edge" operator="in" result="fringe"/>
+      <feComposite in="SourceGraphic" in2="fringe" operator="out"/>
+    </filter>
+    <filter id="logo-on-dark" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.63 -1.32 -.16 0 .76" result="shadow-mask"/>
+      <feComponentTransfer in="SourceAlpha" result="solid-ink">
+        <feFuncA type="table" tableValues="0 .08 .26 .64 1"/>
+      </feComponentTransfer>
+      <feComposite in="shadow-mask" in2="solid-ink" operator="in" result="interior-shadows"/>
+      <feFlood flood-color="#f5eee2" result="lift-color"/>
+      <feComposite in="lift-color" in2="interior-shadows" operator="in" result="lift"/>
+      <feComposite in="lift" in2="SourceGraphic" operator="atop"/>
+    </filter>
+    <symbol id="i-why-warning" viewBox="0 0 24 24"><path d="M10.3 4.4 2.6 18a1.8 1.8 0 0 0 1.6 2.7h15.6a1.8 1.8 0 0 0 1.6-2.7L13.7 4.4a2 2 0 0 0-3.4 0Z M12 9v4 M12 16.5h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-why-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM4 11h8V3m0 8v5m0 1h8m-13 1h2"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2c-4 6-7 9-7 13a7 7 0 0 0 14 0c0-4-3-7-7-13Zm-3 14a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-air" viewBox="0 0 24 24"><path d="M2 8h13a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M2 16h7a3 3 0 1 1-3 3"/></symbol>
+    <symbol id="i-controls" viewBox="0 0 24 24"><path d="M6 3v7m0 4v7m6-18v12m0 4v2m6-18v3m0 4v11M3 10h6m0 9h6m0-13h6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3H3v3c0 8 7 15 15 15h3v-4l-5-2-2 2a13 13 0 0 1-7-7l2-2-2-5Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-9 9 9 9 0 0 1-4-.9L3 21l1.5-5A9 9 0 1 1 21 11Z"/><path d="M8 11h.01m4 0h.01m4 0h.01" stroke-width="2.8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18m0-18a14 14 0 0 0 0 18"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-t="skip">Skip to main content</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Everpower Electric home">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt="" width="2806" height="723"></span>
+        <span><strong>Everpower Electric</strong><small>Engineers &amp; Associate</small></span>
+      </a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#why-everpower" data-t="whyTitle">Why Everpower?</a>
+        <a href="#services" data-t="navServices">Services</a>
+        <a href="#process" data-t="navProcess">Our process</a>
+        <a href="#clients" data-t="navClients">Clients</a>
+        <a class="mobile-contact" href="#contact" data-t="navContact">Talk to us</a>
+      </nav>
+      <div class="header-actions">
+        <div class="language">
+          <button class="language-toggle" id="language" type="button" aria-label="Website language, English" aria-haspopup="menu" aria-expanded="false" aria-controls="language-options">
+            <svg aria-hidden="true"><use href="#i-globe"></use></svg><span class="language-current" lang="en">EN</span>
+          </button>
+          <div class="language-options" id="language-options" role="menu" aria-label="Website language" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" tabindex="-1" lang="en" data-short="EN">English</button>
+            <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" lang="ta">தமிழ்</button>
+            <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" lang="hi">हिन्दी</button>
+          </div>
+        </div>
+        <a class="button header-cta" href="#contact" data-t="navContact">Talk to us</a>
+        <button class="icon-button menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title" data-motion-region>
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow" data-t="heroLabel">MEPF CONSULTING, TURNKEY EXECUTION &amp; AUTOMATION</p>
+          <h1 id="hero-title"><span class="hero-line" data-t="heroFixed">Engineered</span>
+            <span class="sr-only" data-t="heroSpoken">before it’s built.</span>
+            <span class="slogan" aria-hidden="true">
+              <span class="slogan-track">
+                <span class="slogan-slide"><span class="slogan-prefix" data-t="heroBeforeBuild"></span><span data-t="heroFirst">before it’s built.</span></span>
+                <span class="slogan-slide"><span class="slogan-prefix" data-t="heroByLoad"></span><span data-t="heroSecond">for the real load.</span></span>
+                <span class="slogan-slide"><span class="slogan-prefix" data-t="heroSystems"></span><span data-t="heroThird">to work as one.</span></span>
+                <span class="slogan-slide"><span class="slogan-prefix" data-t="heroBeforeBuild"></span><span data-t="heroFirst">before it’s built.</span></span>
+              </span>
+            </span>
+          </h1>
+          <p class="intro" data-t="heroIntro">One team for mechanical, electrical, plumbing and fire protection systems, from planning through installation. We also automate homes and buildings.</p>
+          <div class="actions">
+            <a class="button primary" href="#contact" data-t="heroCta">Talk to our engineers</a>
+            <a class="button outline" href="#services" data-t="heroSecondary">Explore services</a>
+          </div>
+          <p class="reach"><span class="reach-start"><svg aria-hidden="true"><use href="#i-globe"></use></svg><span data-t="reachStart">Based in Erode.</span></span> <span data-t="reach">Working across India and internationally.</span></p>
+        </div>
+        <figure class="hero-visual" id="hero-tower" aria-labelledby="tower-caption" aria-describedby="tower-description">
+          <div class="tower-scene" id="tower-scene">
+            <canvas aria-hidden="true"></canvas>
+            <p id="tower-description" class="sr-only" data-t="towerDescription">Eight levels with electrical, plumbing, mechanical and fire protection systems. The fire protection network is shown in standby.</p>
+            <ol class="sr-only" aria-label="Building levels">
+              <li data-t="towerUtilities">Shared utilities</li>
+              <li data-t="towerWarehouse">Warehousing</li>
+              <li data-t="towerManufacturing">Manufacturing</li>
+              <li data-t="towerRetail">Large retail</li>
+              <li data-t="towerMall">Shopping mall</li>
+              <li data-t="towerOffice">Corporate &amp; IT</li>
+              <li data-t="towerResidential">Residential</li>
+              <li data-t="towerRoof">Rooftop services</li>
+            </ol>
+          </div>
+          <figcaption>
+            <div class="tower-meta"><span id="tower-caption" data-t="towerCaption">Living architecture model</span><span class="tower-legend"><span data-t="legendPower">Electrical</span><span data-t="towerWater">Plumbing</span><span data-t="towerMechanical">Mechanical</span><span data-t="towerFire">Fire protection</span></span></div>
+            <button class="tower-toggle" type="button" aria-expanded="false" aria-controls="tower-scene" data-motion-region>
+              <span data-t="towerExpand">Expand building</span><span data-t="towerAssemble" hidden>Assemble building</span>
+              <span class="tower-toggle-icon" aria-hidden="true"></span>
+            </button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="clients" tabindex="-1" class="clients" aria-labelledby="clients-title" data-motion-region>
+      <div class="wrap client-row">
+        <h2 class="client-label" id="clients-title" data-t="trusted">Trusted by</h2>
+        <ul class="marquee" role="list">
+          <li data-gap-after="28"><img class="client-logo" src="assets/clients/la-kish.png" alt="La Kish" width="727" height="208"></li>
+          <li data-gap-after="22"><img class="client-logo logo-lift-half" src="assets/clients/soft-soft.png" alt="Soft Soft" width="567" height="293"></li>
+          <li data-gap-after="17"><img class="client-logo" src="assets/clients/thindal-kannaki.png" alt="Thindal Kannaki" width="542" height="388"></li>
+          <li data-gap-after="17"><img class="client-logo clean-logo lift-logo" src="assets/clients/blueleaf-projects.png" alt="Blueleaf Projects Pvt Ltd" width="716" height="255"></li>
+          <li data-gap-after="22"><img class="client-logo clean-logo lift-logo logo-lift-quarter" src="assets/clients/hotel-atrium.png" alt="Hotel Atrium" width="630" height="460"></li>
+          <li data-gap-after="22"><img class="client-logo" src="assets/clients/malar.png" alt="Malar Silks" width="756" height="390"></li>
+          <li data-gap-after="33"><img class="client-logo" src="assets/clients/turmeric.png" alt="Hotel Turmeric" width="756" height="255"></li>
+          <li data-gap-after="44"><img class="client-logo logo-drop-quarter" src="assets/clients/shree-anandhaas.png" alt="Shree Anandhaas Sweets and Snacks" width="756" height="333"></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap why-section" id="why-everpower" tabindex="-1" aria-labelledby="why-everpower-title">
+      <div class="section-intro why-intro" data-motion-region>
+        <h2 class="eyebrow section-kicker" id="why-everpower-title" data-t="whyTitle">Why Everpower?</h2>
+        <p class="section-lead why-slogan">
+          <span class="why-lead" data-t="whySloganLead">Considering a conventional installation?</span>
+          <span class="why-outcomes">
+            <span data-t="whySloganBridge">You’re one step away from</span>
+            <span class="sr-only" data-t="whySloganFinish">a luxury finish.</span>
+            <span class="why-changing" aria-hidden="true">
+              <span class="why-word" data-t="whySloganFinish">a luxury finish.</span>
+              <span class="why-word" data-t="whySloganCare">easy maintenance.</span>
+              <span class="why-word" data-t="whySloganGrowth">a future-ready space.</span>
+            </span>
+          </span>
+        </p>
+      </div>
+      <div class="why-compare">
+      <figure class="why-example" data-why-model="late" aria-labelledby="why-late-heading">
+        <div class="why-stage" id="why-late-stage">
+          <svg class="why-illustration" viewBox="0 0 760 540" role="group" aria-labelledby="why-late-heading">
+          <defs>
+          <linearGradient id="v42con" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#b5bbb9"/><stop offset=".2" stop-color="#929c9f"/><stop offset="1" stop-color="#55636c"/></linearGradient>
+          <linearGradient id="v42wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#869094"/><stop offset=".4" stop-color="#59676f"/><stop offset="1" stop-color="#37454e"/></linearGradient>
+          <linearGradient id="v42steel"><stop stop-color="#5b6971"/><stop offset=".25" stop-color="#bac6cb"/><stop offset=".55" stop-color="#889aa3"/><stop offset="1" stop-color="#40545f"/></linearGradient>
+          <linearGradient id="v42glass" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#c0d5df" stop-opacity=".5"/><stop offset=".22" stop-color="#6b8a9b" stop-opacity=".26"/><stop offset=".5" stop-color="#a5c7d6" stop-opacity=".4"/><stop offset="1" stop-color="#355365" stop-opacity=".8"/></linearGradient>
+          <linearGradient id="v42wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c3b49d"/><stop offset="1" stop-color="#7d7365"/></linearGradient>
+          <linearGradient id="v42screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#799fac"/><stop offset="1" stop-color="#243f50"/></linearGradient>
+          <linearGradient id="v42light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe7bb" stop-opacity=".35"/><stop offset="1" stop-color="#ffe7bb" stop-opacity="0"/></linearGradient>
+          <linearGradient id="v42acfront" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#d5d9d6"/><stop offset=".5" stop-color="#adb9bd"/><stop offset="1" stop-color="#7d929e"/></linearGradient>
+          <linearGradient id="v42actop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4e6e0"/><stop offset="1" stop-color="#a9b5ba"/></linearGradient>
+          <linearGradient id="v42chair" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#929da1"/><stop offset=".45" stop-color="#647278"/><stop offset="1" stop-color="#3a4951"/></linearGradient>
+          <linearGradient id="v42partition" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#929a99"/><stop offset="1" stop-color="#586a73"/></linearGradient>
+          <radialGradient id="v42fanwell"><stop stop-color="#4b616b"/><stop offset=".8" stop-color="#263b45"/><stop offset="1" stop-color="#131f25"/></radialGradient>
+          <radialGradient id="v42damp"><stop stop-color="#263b36" stop-opacity=".9"/><stop offset=".6" stop-color="#465047" stop-opacity=".7"/><stop offset="1" stop-color="#414a40" stop-opacity="0"/></radialGradient>
+          <radialGradient id="v42shadow"><stop stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <pattern id="v42tile" width="30" height="16" patternUnits="userSpaceOnUse" patternTransform="skewX(-29)"><path d="M0 0H30V16" fill="none" stroke="#e0e4df" stroke-opacity=".15" stroke-width=".65"/></pattern>
+          <pattern id="v42texture" width="11" height="13" patternUnits="userSpaceOnUse"><path d="M1 4H2M8 10H9M5 1H6" stroke="#d1dbdf" stroke-opacity=".18" stroke-width=".6"/></pattern>
+          <g id="v42blade"><path d="M-2-2C-8-9-9-20-1-22C7-22 10-14 6-7L2-1Z" fill="#a0b1b8" stroke="#c5cfd0" stroke-width=".45"/><path d="M-2-4Q-4-14 0-20" fill="none" stroke="#dbe1df" opacity=".5" stroke-width=".7"/></g>
+          <g id="v42blades"><use href="#v42blade"/><use href="#v42blade" transform="rotate(72)"/><use href="#v42blade" transform="rotate(144)"/><use href="#v42blade" transform="rotate(216)"/><use href="#v42blade" transform="rotate(288)"/></g>
+          <g id="v42grille" fill="none" stroke="#b8c6c9" stroke-width=".7"><circle r="24"/><circle r="20"/><circle r="16"/><circle r="12"/><circle r="8"/><path d="M-24 0H24M0-24V24M-17-17L17 17M-17 17L17-17"/></g>
+          <g id="v42desk">
+          <ellipse cx="29" cy="30" rx="39" ry="6" fill="#17232a" opacity=".3"/><path d="M0 0H47L68-12H21Z" fill="url(#v42wood)" stroke="#d0c3ae" stroke-width=".6"/><path d="M0 0H47V5H0Z" fill="#7c705e"/><path d="M47 0L68-12V-7L47 5Z" fill="#62594d"/><path d="M4 5V27M43 5V27M65-7V16" stroke="#36434c" stroke-width="3"/>
+          <rect x="8" y="-36" width="34" height="22" rx="1.2" fill="#202a30" stroke="#8e9fa8" stroke-width=".7"/><rect x="10" y="-34" width="30" height="18" fill="url(#v42screen)"/><path d="M13-30H29M13-26H36M13-22H24" stroke="#c2d0d6" stroke-width=".8" opacity=".65"/><path d="M25-14V-10M17-10H34" stroke="#3d4b53" stroke-width="2.5"/><path d="M12-7H36L29-2H5Z" fill="#35424b"/><rect x="55" y="-17" width="6" height="7" rx="1" fill="#dfddd3"/>
+          <path d="M9 17L23 10 37 17 24 24Z" fill="#626e74"/><path d="M9 17V4Q9-3 16-2L20 16" fill="#889398" stroke="#aab3b6" stroke-width=".6"/><path d="M23 24V31M13 32L23 28 33 32" stroke="#33414b" stroke-width="2"/>
+          </g>
+          <g id="v42panel">
+          <path d="M0 0L13-8H61L48 0Z" fill="#a6b3b7"/><rect width="48" height="64" rx="1" fill="url(#v42steel)" stroke="#b5c2c9" stroke-width=".7"/><path d="M48 0L61-8V56L48 64Z" fill="#41545f"/><rect x="5" y="6" width="38" height="17" rx="1" fill="#303f47"/><rect x="9" y="9" width="17" height="8" fill="#b0bdb0"/><circle cx="33" cy="13" r="2" fill="#a9cfa9"/><circle cx="38" cy="13" r="2" fill="#cbb483"/><path d="M5 28H43M5 43H43M7 49H41M7 53H41M7 57H41" stroke="#445963" stroke-width="1"/><rect x="35" y="32" width="3" height="9" rx="1" fill="#2a3941"/><rect x="9" y="32" width="12" height="8" fill="#bead88"/><path d="M15 33L12 37H15L14 39 19 35H16Z" fill="#524c3d"/>
+          </g>
+          <g id="v42acbody">
+          <path d="M-21-14H55V42H-21Z" fill="#12232e" opacity=".4"/>
+          <g fill="#627782" stroke="#a8b6bc" stroke-width=".7"><path d="M-18 6H-13V64H-18Z M43 6H48V64H43Z"/><path d="M-18 40L4 53H12L-13 37Z M43 40L65 53H73L48 37Z"/><path d="M-17 59L6 53L-16 46Z M44 59L67 53L45 46Z"/></g><path d="M-13 36L8 49M48 36L69 49" stroke="#bcc7c9" stroke-width="2"/>
+          <path d="M0 0L-21-14V36L0 50Z" fill="#71858e" stroke="#b9c5c8" stroke-width=".8"/><path d="M-21-14H53L74 0H0Z" fill="url(#v42actop)" stroke="#d0dadb" stroke-width=".7"/><path d="M-17-11H51L65-2H-3Z" fill="#a8b5b9" stroke="#d5dfdf" stroke-width=".6"/>
+          <g stroke="#536b78" stroke-width="1.2" fill="none"><path d="M-17-7V31M-13-4V34M-9-1V37M-5 2V40M-1 5V43"/></g>
+          <rect width="74" height="50" rx="2" fill="url(#v42acfront)" stroke="#e1e7e5" stroke-width=".8"/><rect x="3" y="3" width="68" height="44" rx="1.5" fill="none" stroke="#8598a0" stroke-width=".7"/><circle cx="27" cy="25" r="23" fill="#687d87" stroke="#ecf0ea" stroke-width="1.2"/><circle cx="27" cy="25" r="21" fill="url(#v42fanwell)"/>
+          <path d="M54 10H66V40H54Z" fill="#81949d" stroke="#d4dcda" stroke-width=".6"/><g stroke="#536d7a" stroke-width="1.5"><path d="M57 12V37M61 12V37M65 12V37"/></g><rect x="53" y="5" width="12" height="3" rx="1" fill="#dce0d8"/><g fill="#526a77"><circle cx="4" cy="4" r="1"/><circle cx="70" cy="4" r="1"/><circle cx="4" cy="46" r="1"/><circle cx="70" cy="46" r="1"/></g><path d="M7 50V53H17V50M57 50V53H67V50" fill="#3f5765" stroke="#92a6b0" stroke-width=".6"/>
+          </g>
+          <!-- New conference chairs, defined separately from upper-floor furniture -->
+          <g id="v42chairback">
+          <ellipse cx="12" cy="13" rx="15" ry="4" fill="#18252d" opacity=".4"/>
+          <g stroke="#33434b" stroke-width="1.8" stroke-linecap="round"><path d="M3 1V13M21 1V13M12-5V10M4 12L12 9 21 12"/></g>
+          <path d="M0-3L19-3 27-8 8-8Z" fill="#88979d" stroke="#b2bec1" stroke-width=".6"/>
+          <path d="M0-3H19V2H0Z" fill="#43535d"/>
+          <path d="M19-3L27-8V-3L19 2Z" fill="#334650"/>
+          <path d="M0-20Q0-24 4-24H17Q21-24 21-20V-7Q21-4 17-4H4Q0-4 0-8Z" fill="url(#v42chair)" stroke="#a5b1b6" stroke-width=".7"/>
+          <path d="M3-20H18V-8H3Z" fill="#829095" opacity=".4"/>
+          <path d="M1-10V-1M21-10V-2M1-10L7-13M21-10L27-13" stroke="#485963" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g id="v42chairfront">
+          <ellipse cx="12" cy="14" rx="14" ry="4" fill="#17272f" opacity=".4"/>
+          <g stroke="#33444d" stroke-width="1.7"><path d="M3 0V13M22 0V13M8-4V8M27-5V7"/></g>
+          <path d="M0-20L8-24H26V-6L18-2H0Z" fill="url(#v42chair)" stroke="#a9b5ba" stroke-width=".7"/>
+          <path d="M0-20H18V-2H0Z" fill="#8a979c"/>
+          <path d="M18-20L26-24V-6L18-2Z" fill="#465b66"/>
+          <path d="M2-17H16V-6H2Z" fill="#75848b"/>
+          <path d="M18-20L26-24H8L0-20Z" fill="#a1adb0"/>
+          <path d="M-2-3H20L28-8H7Z" fill="#798a91" stroke="#b2bdc1" stroke-width=".5"/>
+          <path d="M-2-3V1H20V-3M20 1L28-4V-8" fill="#43545d"/>
+          <path d="M-2-13V-5M-2-13L5-16M22-13V-5M22-13L29-17" stroke="#435761" stroke-width="2.1" stroke-linecap="round"/>
+          </g>
+          </defs>
+          <ellipse cx="389" cy="475" rx="278" ry="41" fill="url(#v42shadow)"/>
+          <g opacity=".13" stroke="#93a5af" stroke-width=".7" fill="none"><path d="M35 482L355 307 720 482M40 482H720M40 459H720M115 510L435 335M200 510L520 335M285 510L605 335M370 510L690 335"/></g>
+          <g class="model">
+          <!-- Foundation -->
+          <path d="M125 457H510L635 391H250Z" fill="#68767d" stroke="#9aa5a8"/><path d="M125 457H510V469H125Z" fill="url(#v42con)"/><path d="M510 457L635 391V403L510 469Z" fill="#354b57"/>
+          <path d="M160 137L265 81H611V395L507 451H160Z" fill="url(#v42wall)"/>
+          <path d="M179 137L277 85V195L179 248Z M179 250L277 198V301L179 355Z M179 357L277 304V394L179 447Z" fill="#778589" opacity=".55"/>
+          <path d="M179 137L277 85V195L179 248Z M179 250L277 198V301L179 355Z M179 357L277 304V394L179 447Z" fill="url(#v42texture)"/>
+          <g fill="#88a5b4" stroke="#a3b7c0" stroke-width=".8" opacity=".8"><rect x="284" y="101" width="92" height="66"/><rect x="386" y="101" width="92" height="66"/><rect x="488" y="101" width="98" height="66"/><rect x="284" y="215" width="92" height="62"/><rect x="386" y="215" width="92" height="62"/><rect x="488" y="215" width="98" height="62"/></g>
+          <g stroke="#536c7b" stroke-width="2"><path d="M330 101V167M432 101V167M537 101V167M284 148H586M330 215V277M432 215V277M537 215V277M284 259H586"/></g>
+          <g stroke="#8f9da3" stroke-width=".7"><path d="M160 235H507L611 179H264Z M160 345H507L611 289H264Z M160 445H507L611 389H264Z" fill="#8d989b"/><path d="M160 235H507V248H160Z M160 345H507V358H160Z M160 445H507V457H160Z" fill="url(#v42con)"/><path d="M507 235L611 179V192L507 248Z M507 345L611 289V302L507 358Z M507 445L611 389V401L507 457Z" fill="#556d79"/></g>
+          <path d="M179 235H490L591 181H277Z M179 345H490L591 291H277Z M179 445H490L591 391H277Z" fill="url(#v42tile)"/>
+          <!-- Upper floor preserved -->
+          <g fill="#fff0d5"><rect x="203" y="148" width="110" height="4" rx="1"/><rect x="369" y="148" width="98" height="4" rx="1"/></g>
+          <path d="M203 152H313L345 234H181Z M369 152H467L490 234H345Z" fill="url(#v42light)"/>
+          <use href="#v42desk" x="330" y="177"/><use href="#v42desk" x="433" y="177"/><use href="#v42desk" x="209" y="201"/><use href="#v42desk" x="323" y="201"/>
+          <path d="M427 204H471L491 193H447Z" fill="#b1b3ab"/><rect x="427" y="204" width="44" height="28" fill="#838d8d"/><path d="M471 204L491 193V221L471 232Z" fill="#52646e"/><path d="M431 214H467M431 223H467" stroke="#596a72"/>
+          <g fill="#bfc7c8" stroke="#75858d" stroke-width=".7"><rect x="190" y="166" width="22" height="20" rx="1"/><rect x="474" y="175" width="18" height="18" rx="1"/><rect x="230" y="137" width="23" height="13" rx="1"/></g>
+          <g fill="#3c4e58"><path d="M195 171H198V177H195ZM204 171H207V177H204Z"/><circle cx="201" cy="180" r="1.6"/><path d="M479 180H482V186H479ZM486 180H489V186H486Z"/></g>
+          <g class="wire" stroke-width="2.2">
+            <path d="M201 166V151Q201 143 209 143H230" stroke="#9c8571"/>
+            <path d="M253 143H280Q301 151 322 143H470Q479 143 479 152V175" stroke="#c0a484"/>
+            <path d="M208 186V217Q208 225 216 225H276" stroke="#4d5557"/>
+            <path d="M486 193V330Q486 338 478 338H461" stroke="#9c8571"/>
+          </g>
+          <path class="current" d="M253 143H280Q301 151 322 143H470Q479 143 479 152V175"/>
+          <rect x="276" y="224" width="48" height="8" rx="2" fill="#c2c1b8" stroke="#999f9d" stroke-width=".7"/><g fill="#3d4b50"><circle cx="282" cy="228" r="2"/><circle cx="291" cy="228" r="2"/><circle cx="300" cy="228" r="2"/><circle cx="309" cy="228" r="2"/></g><g fill="none" stroke="#404b50" stroke-width="1.5"><path d="M281 227H275Q269 227 269 221V204M303 227H316Q322 227 322 221V211"/></g>
+          <!-- FIRST FLOOR: corrected interior only -->
+          <g class="first-floor-interior">
+          <!-- Solid wall return supporting screen, inward-facing surface -->
+          <path d="M424 283L480 253V320L424 350Z" fill="url(#v42partition)" stroke="#a0adb2" stroke-width=".8"/>
+          <path d="M424 283L480 253L486 256L430 286Z" fill="#b7c0bf"/>
+          <path d="M480 253L486 256V317L480 320Z" fill="#485e69"/>
+          <path d="M426 345L480 316" stroke="#455964" stroke-width="3"/>
+          <!-- Wall-mounted display facing seating -->
+          <g transform="translate(432 292) matrix(.9,-.482,0,1,0,0)">
+          <rect x="-2" y="1" width="53" height="34" rx="1.5" fill="#25333b" opacity=".4"/>
+          <path d="M0 0L3-2H52V31L49 33H0Z" fill="#17272f" stroke="#a5b2b8" stroke-width=".65"/>
+          <rect x="2" y="2" width="45" height="28" fill="url(#v42screen)"/>
+          <rect x="5" y="5" width="39" height="3" fill="#93b7c2" opacity=".6"/>
+          <g fill="none" stroke="#8ba5b2" stroke-width=".5"><path d="M8 12V25H40M8 16H40M8 21H40"/></g>
+          <g fill="#95bdcb"><rect x="13" y="20" width="5" height="5"/><rect x="22" y="16" width="5" height="9"/><rect x="31" y="11" width="5" height="14"/></g>
+          <path d="M5 4H17L5 25Z" fill="#d1e0e2" opacity=".07"/><circle cx="25" cy="31.5" r=".8" fill="#99bbaa"/>
+          </g>
+          <!-- AC mounted properly on left wall, above circulation space -->
+          <g transform="translate(191 279) matrix(.82,-.439,0,1,0,0)">
+          <rect x="0" y="2" width="66" height="19" rx="3" fill="#283c47" opacity=".38"/>
+          <path d="M0 0L4-4H66L63 0Z" fill="#e0e5e1" stroke="#d6dfdf" stroke-width=".6"/>
+          <path d="M63 0L66-4V12L63 17Z" fill="#879da7"/>
+          <rect width="63" height="17" rx="3" fill="url(#v42acfront)" stroke="#e4e8e4" stroke-width=".7"/>
+          <path d="M4 7H59" stroke="#b1bdbf" stroke-width=".65"/>
+          <path d="M5 12H58L55 15H8Z" fill="#435d69"/>
+          <path d="M9 13.5H54" stroke="#a0b2ba" stroke-width=".65"/>
+          <rect x="49" y="4" width="9" height="3.5" rx=".8" fill="#829b9d"/><text x="53.5" y="6.9" font-size="3.5" fill="#e0e7d9" text-anchor="middle">24</text>
+          <g class="air" fill="none" stroke="#b0d4de" stroke-width=".7" opacity=".7"><path d="M13 18Q17 23 12 28M29 18Q33 23 28 28M45 18Q49 23 44 28"/></g>
+          </g>
+          <!-- Ceiling duct retained but separated from the AC wall -->
+          <g stroke="#9faeb4" stroke-width=".9"><path d="M278 248V252M340 248V252M401 248V252"/></g>
+          <path d="M269 253H405L426 242H290Z" fill="#b3bec2" stroke="#c1cbce" stroke-width=".7"/><rect x="269" y="253" width="136" height="14" fill="url(#v42steel)" stroke="#a5b3b9" stroke-width=".7"/><path d="M405 253L426 242V256L405 267Z" fill="#4e626c"/>
+          <path d="M294 253V267M330 253V267M366 253V267M398 253V267" stroke="#536872" stroke-width="1.3"/>
+          <!-- Conference seating, back row -->
+          <use href="#v42chairback" transform="translate(267 294) scale(.82)"/>
+          <use href="#v42chairback" transform="translate(311 294) scale(.82)"/>
+          <use href="#v42chairback" transform="translate(355 294) scale(.82)"/>
+          <!-- Table shadow -->
+          <ellipse cx="321" cy="333" rx="91" ry="9" fill="#1e3038" opacity=".24"/>
+          <!-- Conference table with visible support structure -->
+          <path d="M243 316H355L405 290H293Z" fill="url(#v42wood)" stroke="#ccbfaa" stroke-width=".8"/>
+          <path d="M247 314H354L397 292H294Z" fill="none" stroke="#d4c6ad" stroke-width=".6" opacity=".55"/>
+          <path d="M243 316H355V321H243Z" fill="#756b5b"/><path d="M355 316L405 290V295L355 321Z" fill="#61594d"/>
+          <path d="M251 321V342M346 321V342M397 295V315" stroke="#35464e" stroke-width="3.8"/>
+          <path d="M251 334H346M346 334L397 307" stroke="#495a60" stroke-width="1.7"/>
+          <!-- Documents and table connection module -->
+          <path d="M268 308L284 299H302L286 308Z M327 308L343 299H361L345 308Z" fill="#dedbd0" stroke="#a8aba5" stroke-width=".5"/>
+          <path d="M275 305L284 301M334 305L343 301" stroke="#89989e" stroke-width=".6"/>
+          <path d="M315 305L325 300H336L326 305Z" fill="#465761" stroke="#b8c2c4" stroke-width=".5"/>
+          <!-- Front-row chairs, complete backrests and legs -->
+          <use href="#v42chairfront" transform="translate(262 335) scale(.76)"/>
+          <use href="#v42chairfront" transform="translate(305 335) scale(.76)"/>
+          <use href="#v42chairfront" transform="translate(348 335) scale(.76)"/>
+          </g>
+          <!-- Ground floor retained -->
+          <use href="#v42panel" x="199" y="372"/><use href="#v42panel" x="254" y="372"/><path d="M192 365H320" stroke="#465c68" stroke-width="10"/><path d="M192 363H320" stroke="#b2c1c8" stroke-width="5" stroke-dasharray="2 4"/><path d="M211 365V373M266 365V373M286 365V373" stroke="#c59a6c" stroke-width="2.2"/>
+          <rect x="431" y="401" width="48" height="33" rx="7" fill="url(#v42steel)"/><ellipse cx="432" cy="417" rx="13" ry="16" fill="#627f8c" stroke="#b5c6cd"/><g stroke="#415c69" stroke-width="1.5"><path d="M445 402V432M451 402V432M457 402V432M463 402V432M469 402V432"/></g><path d="M479 418H491V390" fill="none" stroke="#7896a5" stroke-width="8" stroke-linejoin="round"/><path d="M424 434H492V440H424Z" fill="#9eacaf"/>
+          <!-- Plumbing retained -->
+          <ellipse cx="378" cy="303" rx="34" ry="43" fill="url(#v42damp)"/><path d="M367 282Q360 311 373 326L385 342H363Q351 323 355 298Z" fill="#56614f" opacity=".28"/><ellipse cx="381" cy="407" rx="45" ry="38" fill="url(#v42damp)"/>
+          <path d="M370 113V191H352V248H380V300H364V370H380V405H431" fill="none" stroke="#283943" stroke-width="12" stroke-linejoin="round"/><path d="M370 113V191H352V248H380V300H364V370H380V405H431" fill="none" stroke="#7599aa" stroke-width="8" stroke-linejoin="round"/><path d="M368 113V193H350V250H378V302H362V372H378V403H431" stroke="#bed1d9" stroke-width="1.3" fill="none"/><path class="water" d="M370 113V191H352V248H380V300H364V370H380V405H431" fill="none" stroke="#b8e4f4" stroke-width="2"/>
+          <g fill="#bac4c6" stroke="#6e828e" stroke-width=".6"><rect x="363" y="163" width="14" height="7" rx="1"/><rect x="345" y="223" width="14" height="7" rx="1"/><rect x="373" y="287" width="14" height="8" rx="1"/><rect x="373" y="398" width="14" height="8" rx="1"/></g>
+          <g fill="#ace1ef"><path class="drip" d="M382 294Q375 302 382 305Q389 302 382 294Z"/><path class="drip" d="M388 298Q383 305 388 307Q393 305 388 298Z" style="animation-delay:-.85s"/><path class="drip" d="M380 405Q373 415 380 417Q387 415 380 405Z"/><path class="drip" d="M386 405Q380 413 386 416Q392 413 386 405Z" style="animation-delay:-.9s"/></g>
+          <path d="M365 339Q373 333 384 337Q393 333 400 340Q385 345 365 339Z" fill="#739eac" opacity=".6"/><g class="pool"><path d="M339 437Q342 429 359 433Q372 426 390 430Q406 429 411 436Q429 440 411 444Q385 451 365 443Q347 444 339 437Z" fill="#6a9eae" opacity=".65"/><path d="M349 438Q368 433 382 438T410 438" stroke="#c3e0e8" stroke-width="1" fill="none" opacity=".65"/></g>
+          <!-- Columns and facade -->
+          <rect x="160" y="136" width="19" height="309" fill="url(#v42con)"/><path d="M179 136L190 130V439L179 445Z" fill="#536975"/><rect x="489" y="136" width="18" height="309" fill="url(#v42con)"/><path d="M507 136L518 130V439L507 445Z" fill="#405761"/><rect x="160" y="136" width="19" height="309" fill="url(#v42texture)"/>
+          <path d="M518 137L611 87V389L518 439Z" fill="url(#v42glass)" stroke="#9eb5c1" stroke-width="1.2"/>
+          <g fill="none" stroke="#a8bac3" stroke-width="1.2" opacity=".7"><path d="M549 120V423M580 103V406M518 183L611 133M518 235L611 185M518 248L611 198M518 293L611 243M518 345L611 295M518 358L611 308M518 399L611 349"/></g><path d="M527 133L535 129V430L527 434Z M562 114L570 110V411L562 415Z" fill="#d3e6ef" opacity=".15"/>
+          <g class="wire">
+            <path d="M601 110L532 147V418" stroke="#33454e" stroke-width="5"/>
+            <path d="M601 110L532 147V418" stroke="#a49786" stroke-width="2.6"/>
+            <path d="M532 185L550 175M532 296L578 271M532 358L539 354" stroke="#ab9c89" stroke-width="2.2"/>
+          </g>
+          <path d="M625 95V156L600 170V239L633 220V309L608 323V407" fill="none" stroke="#26353d" stroke-width="11"/><path d="M625 95V156L600 170V239L633 220V309L608 323V407" fill="none" stroke="#a2b0b5" stroke-width="7"/><path d="M623 95V154L598 168V237L631 218V307L606 321V407" fill="none" stroke="#d4d9d8" stroke-width="1.2"/>
+          <!-- Exterior ACs retained -->
+          <g transform="translate(550 173) matrix(.85,-.456,0,1,0,0) scale(.83)"><use href="#v42acbody"/><g transform="translate(27 25) scale(.84)"><g data-rotor="420"><use href="#v42blades"/></g><circle r="5.5" fill="#718895" stroke="#c0cdd1" stroke-width=".8"/><use href="#v42grille" transform="scale(1.05)"/><circle r="3" fill="#b3c0c5"/></g></g>
+          <g transform="translate(578 266) matrix(.85,-.456,0,1,0,0) scale(.92)"><use href="#v42acbody"/><g transform="translate(27 25) scale(.84)"><g data-rotor="480"><use href="#v42blades"/></g><circle r="5.5" fill="#718895" stroke="#c0cdd1" stroke-width=".8"/><use href="#v42grille" transform="scale(1.05)"/><circle r="3" fill="#b3c0c5"/></g></g>
+          <g transform="translate(539 354) matrix(.85,-.456,0,1,0,0) scale(.74)"><use href="#v42acbody"/><g transform="translate(27 25) scale(.84)"><g data-rotor="390"><use href="#v42blades"/></g><circle r="5.5" fill="#718895" stroke="#c0cdd1" stroke-width=".8"/><use href="#v42grille" transform="scale(1.05)"/><circle r="3" fill="#b3c0c5"/></g></g>
+          <g fill="none" stroke-linecap="round"><path d="M551 194L532 204M578 285L532 310M539 371L532 375" stroke="#384c57" stroke-width="5"/><path d="M551 194L532 204M578 285L532 310M539 371L532 375" stroke="#c7c8be" stroke-width="2.7"/></g>
+          <!-- Rooftop retained -->
+          <path d="M160 126H507L611 70H264Z" fill="#98a6a9" stroke="#c1cbce"/><path d="M160 126H507V139H160Z" fill="url(#v42con)"/><path d="M507 126L611 70V83L507 139Z" fill="#536c79"/><path d="M173 122H494L598 66H277Z" fill="url(#v42tile)"/><path d="M167 122V112L269 57H611V70L600 76V67H272L179 118V122Z" fill="#a4b0b5" stroke="#bdc9ca" stroke-width=".8"/>
+          <ellipse cx="304" cy="112" rx="42" ry="10" fill="#24353f" opacity=".35"/><path d="M273 74V103A31 12 0 0 0 335 103V74Z" fill="url(#v42steel)" stroke="#9babb2"/><ellipse cx="304" cy="74" rx="31" ry="12" fill="#b6c5c9" stroke="#d5dfdf"/><ellipse cx="304" cy="71" rx="11" ry="4.5" fill="#6b828e"/><path d="M273 86A31 12 0 0 0 335 86M273 97A31 12 0 0 0 335 97" stroke="#5e7783" stroke-width="1.2" fill="none"/><path d="M335 102H370V114" stroke="#7895a4" stroke-width="7" fill="none"/>
+          <path d="M378 116H461L504 93H421Z" fill="#354b56" opacity=".4"/><path d="M382 90H461L501 69H422Z" fill="#c1cccf" stroke="#d2dada"/><rect x="382" y="90" width="79" height="26" fill="url(#v42steel)"/><path d="M461 90L501 69V95L461 116Z" fill="#647e8a"/><g stroke="#4d626d" stroke-width="1.1"><path d="M388 94V112M394 94V112M400 94V112M406 94V112M412 94V112M418 94V112M424 94V112M430 94V112M436 94V112M442 94V112M448 94V112M454 94V112"/></g>
+          <g transform="translate(442 80) scale(1 .37)"><circle r="24.5" fill="#71838b" stroke="#e0e6e4" stroke-width="1.2"/><circle r="22.8" fill="url(#v42fanwell)"/><g data-rotor="340"><use href="#v42blades" transform="scale(.93)"/></g><circle r="5" fill="#80949d" stroke="#d2dcdd"/><use href="#v42grille"/><circle r="2.5" fill="#bdcacc"/></g>
+          <g stroke="#99abb1" stroke-width=".7"><path d="M469 91L495 77M469 96L495 82M469 101L495 87M469 106L495 92"/></g>
+          <path d="M520 84H559L581 72H542Z" fill="#bac4c4"/><rect x="520" y="84" width="39" height="29" fill="#8799a1"/><path d="M559 84L581 72V101L559 113Z" fill="#4f6874"/><rect x="529" y="91" width="22" height="22" fill="#4d626d"/><g stroke="#c1cfd1" stroke-width="1.1" fill="none"><path d="M174 123V107M226 123V107M278 123V107M330 123V107M382 123V107M434 123V107M486 123V107M174 107H486M174 114H486"/></g>
+          <!-- Purifier aligned to the left wall, below the existing AC -->
+          <g class="future" aria-hidden="true">
+            <g class="purifier-fixture" transform="translate(198 305) matrix(.82,-.439,0,1,0,0)">
+              <path d="M2 13H-8V4" stroke="#324752" stroke-width="3.5" stroke-linejoin="round"/>
+              <path class="route" d="M-8 4V13H2" stroke="#d7b59f" stroke-width="1.5" stroke-linejoin="round"/>
+              <rect x="2" y="3" width="37" height="28" rx="2" fill="#213740" opacity=".48"/>
+              <path d="M1 1L4-2H37L34 1Z" fill="#b5c3c7" stroke="#c6d0d0" stroke-width=".65"/>
+              <path d="m34 1 3-3v27l-3 3Z" fill="#4d6470" stroke="#8296a0" stroke-width=".55"/>
+              <rect width="34" height="28" rx="2" fill="url(#v42steel)" stroke="#bcc8ca" stroke-width=".7"/>
+              <path d="M3 3H31M3 9H31" stroke="#e1e7e6" stroke-opacity=".48" stroke-width=".6"/>
+              <path d="M6 5.5h7" stroke="#566d77" stroke-width=".9" stroke-linecap="round"/><circle cx="28" cy="5.9" r="1.5" fill="#899a9c"/>
+              <rect x="6.5" y="10.5" width="21" height="15.5" rx="2" fill="#2d454f" stroke="#acbec4" stroke-width=".6"/>
+              <path d="M14.5 13H18V15" stroke="#c6d4d6" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.5 18.5H22l-1 6h-6.5Z" fill="#b9d2da" fill-opacity=".30" stroke="#d9e8ea" stroke-width=".65"/>
+              <path d="M3 26.5H32L35 28.5H0Z" fill="#aab9bd" stroke="#c5cfd0" stroke-width=".55"/><path d="M0 28.5H35V30H0Z" fill="#445c67"/>
+            </g>
+            <g class="block"><circle cx="190" cy="307" r="5.5" fill="#a9614c" stroke="#e6b49e" stroke-width=".8"/><path d="m188 305 4 4m0-4-4 4" stroke="#ffe3d2" stroke-width="1.1" stroke-linecap="round"/></g>
+          </g>
+          <!-- Existing inspection markers -->
+          <g class="marker" data-point="0" role="button" tabindex="0" aria-pressed="false" aria-labelledby="why-late-point-0"><circle cx="302" cy="164" r="21" fill="transparent"/><circle class="ring" cx="302" cy="164" r="21" fill="none" stroke="#e2b293"/><circle cx="302" cy="164" r="11" fill="#dfb293" stroke="#f1d1b9"/><use href="#i-why-warning" x="293" y="155" width="18" height="18" color="#352b24"/></g>
+          <g class="marker" data-point="1" role="button" tabindex="0" aria-pressed="false" aria-labelledby="why-late-point-1"><circle cx="380" cy="402" r="21" fill="transparent"/><circle class="ring" cx="380" cy="402" r="21" fill="none" stroke="#e2b293"/><circle cx="380" cy="402" r="11" fill="#dfb293" stroke="#f1d1b9"/><use href="#i-why-warning" x="371" y="393" width="18" height="18" color="#352b24"/></g>
+          <g class="marker" data-point="2" role="button" tabindex="0" aria-pressed="false" aria-labelledby="why-late-point-2"><circle cx="147" cy="314" r="21" fill="transparent"/><circle class="ring" cx="147" cy="314" r="20" fill="none" stroke="#e2b293"/><circle cx="147" cy="314" r="11" fill="#dfb293" stroke="#f1d1b9"/><use href="#i-why-warning" x="138" y="305" width="18" height="18" color="#352b24"/></g>
+          <g class="marker" data-point="3" role="button" tabindex="0" aria-pressed="false" aria-labelledby="why-late-point-3"><circle cx="613" cy="260" r="21" fill="transparent"/><circle class="ring" cx="613" cy="260" r="23" fill="none" stroke="#e2b293"/><circle cx="613" cy="260" r="11" fill="#dfb293" stroke="#f1d1b9"/><use href="#i-why-warning" x="604" y="251" width="18" height="18" color="#352b24"/></g>
+          </g>
+          </svg>
+          <span class="why-purifier-label" data-t="whyPurifier">Water purifier</span>
+          <button class="why-reset" type="button" data-t="whyFull" hidden>Full building</button>
+        </div>
+        <figcaption>
+          <h3 id="why-late-heading" data-t="whyLate">Conventional installation may end up like this</h3>
+          <ul class="why-points">
+            <li class="why-point"><svg class="why-point-icon" aria-hidden="true"><use href="#i-why-warning"></use></svg><span id="why-late-point-0" data-t="whyWiringRisk">Exposed service routes</span></li>
+            <li class="why-point"><svg class="why-point-icon" aria-hidden="true"><use href="#i-why-warning"></use></svg><span id="why-late-point-1" data-t="whyWaterRisk">Leakage risk</span></li>
+            <li class="why-point"><svg class="why-point-icon" aria-hidden="true"><use href="#i-why-warning"></use></svg><span id="why-late-point-2" data-t="whyUpgradeRisk">Limited upgrade flexibility</span></li>
+            <li class="why-point"><svg class="why-point-icon" aria-hidden="true"><use href="#i-why-warning"></use></svg><span id="why-late-point-3" data-t="whyExteriorRisk">Uncoordinated exterior services</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+      <figure class="why-example" data-why-model="engineered" aria-labelledby="why-engineered-heading">
+        <div class="why-stage" id="why-engineered-stage">
+          <svg class="why-illustration" viewBox="0 0 760 540" role="group" aria-labelledby="why-engineered-heading">
+          <defs>
+          <linearGradient id="v50con" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#b5bbb9"/><stop offset=".2" stop-color="#929c9f"/><stop offset="1" stop-color="#55636c"/></linearGradient>
+          <linearGradient id="v50wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#869094"/><stop offset=".4" stop-color="#59676f"/><stop offset="1" stop-color="#37454e"/></linearGradient>
+          <linearGradient id="v50steel"><stop stop-color="#5b6971"/><stop offset=".25" stop-color="#bac6cb"/><stop offset=".55" stop-color="#889aa3"/><stop offset="1" stop-color="#40545f"/></linearGradient>
+          <linearGradient id="v50glass" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#c0d5df" stop-opacity=".5"/><stop offset=".22" stop-color="#6b8a9b" stop-opacity=".26"/><stop offset=".5" stop-color="#a5c7d6" stop-opacity=".4"/><stop offset="1" stop-color="#355365" stop-opacity=".8"/></linearGradient>
+          <linearGradient id="v50wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c3b49d"/><stop offset="1" stop-color="#7d7365"/></linearGradient>
+          <linearGradient id="v50screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#799fac"/><stop offset="1" stop-color="#243f50"/></linearGradient>
+          <linearGradient id="v50light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe7bb" stop-opacity=".35"/><stop offset="1" stop-color="#ffe7bb" stop-opacity="0"/></linearGradient>
+          <linearGradient id="v50acfront" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#d5d9d6"/><stop offset=".5" stop-color="#adb9bd"/><stop offset="1" stop-color="#7d929e"/></linearGradient>
+          <linearGradient id="v50actop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4e6e0"/><stop offset="1" stop-color="#a9b5ba"/></linearGradient>
+          <linearGradient id="v50chair" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#929da1"/><stop offset=".45" stop-color="#647278"/><stop offset="1" stop-color="#3a4951"/></linearGradient>
+          <linearGradient id="v50partition" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#929a99"/><stop offset="1" stop-color="#586a73"/></linearGradient>
+          <radialGradient id="v50fanwell"><stop stop-color="#4b616b"/><stop offset=".8" stop-color="#263b45"/><stop offset="1" stop-color="#131f25"/></radialGradient>
+          <radialGradient id="v50damp"><stop stop-color="#263b36" stop-opacity=".9"/><stop offset=".6" stop-color="#465047" stop-opacity=".7"/><stop offset="1" stop-color="#414a40" stop-opacity="0"/></radialGradient>
+          <radialGradient id="v50shadow"><stop stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <pattern id="v50tile" width="30" height="16" patternUnits="userSpaceOnUse" patternTransform="skewX(-29)"><path d="M0 0H30V16" fill="none" stroke="#e0e4df" stroke-opacity=".15" stroke-width=".65"/></pattern>
+          <pattern id="v50texture" width="11" height="13" patternUnits="userSpaceOnUse"><path d="M1 4H2M8 10H9M5 1H6" stroke="#d1dbdf" stroke-opacity=".18" stroke-width=".6"/></pattern>
+          <g id="v50blade"><path d="M-2-2C-8-9-9-20-1-22C7-22 10-14 6-7L2-1Z" fill="#a0b1b8" stroke="#c5cfd0" stroke-width=".45"/><path d="M-2-4Q-4-14 0-20" fill="none" stroke="#dbe1df" opacity=".5" stroke-width=".7"/></g>
+          <g id="v50blades"><use href="#v50blade"/><use href="#v50blade" transform="rotate(72)"/><use href="#v50blade" transform="rotate(144)"/><use href="#v50blade" transform="rotate(216)"/><use href="#v50blade" transform="rotate(288)"/></g>
+          <g id="v50grille" fill="none" stroke="#b8c6c9" stroke-width=".7"><circle r="24"/><circle r="20"/><circle r="16"/><circle r="12"/><circle r="8"/><path d="M-24 0H24M0-24V24M-17-17L17 17M-17 17L17-17"/></g>
+          <g id="v50desk">
+          <ellipse cx="29" cy="30" rx="39" ry="6" fill="#17232a" opacity=".3"/><path d="M0 0H47L68-12H21Z" fill="url(#v50wood)" stroke="#d0c3ae" stroke-width=".6"/><path d="M0 0H47V5H0Z" fill="#7c705e"/><path d="M47 0L68-12V-7L47 5Z" fill="#62594d"/><path d="M4 5V27M43 5V27M65-7V16" stroke="#36434c" stroke-width="3"/>
+          <rect x="8" y="-36" width="34" height="22" rx="1.2" fill="#202a30" stroke="#8e9fa8" stroke-width=".7"/><rect x="10" y="-34" width="30" height="18" fill="url(#v50screen)"/><path d="M13-30H29M13-26H36M13-22H24" stroke="#c2d0d6" stroke-width=".8" opacity=".65"/><path d="M25-14V-10M17-10H34" stroke="#3d4b53" stroke-width="2.5"/><path d="M12-7H36L29-2H5Z" fill="#35424b"/><rect x="55" y="-17" width="6" height="7" rx="1" fill="#dfddd3"/>
+          <path d="M9 17L23 10 37 17 24 24Z" fill="#626e74"/><path d="M9 17V4Q9-3 16-2L20 16" fill="#889398" stroke="#aab3b6" stroke-width=".6"/><path d="M23 24V31M13 32L23 28 33 32" stroke="#33414b" stroke-width="2"/>
+          </g>
+          <g id="v50panel">
+          <path d="M0 0L13-8H61L48 0Z" fill="#a6b3b7"/><rect width="48" height="64" rx="1" fill="url(#v50steel)" stroke="#b5c2c9" stroke-width=".7"/><path d="M48 0L61-8V56L48 64Z" fill="#41545f"/><rect x="5" y="6" width="38" height="17" rx="1" fill="#303f47"/><rect x="9" y="9" width="17" height="8" fill="#b0bdb0"/><circle cx="33" cy="13" r="2" fill="#a9cfa9"/><circle cx="38" cy="13" r="2" fill="#cbb483"/><path d="M5 28H43M5 43H43M7 49H41M7 53H41M7 57H41" stroke="#445963" stroke-width="1"/><rect x="35" y="32" width="3" height="9" rx="1" fill="#2a3941"/><rect x="9" y="32" width="12" height="8" fill="#bead88"/><path d="M15 33L12 37H15L14 39 19 35H16Z" fill="#524c3d"/>
+          </g>
+          <g id="v50acbody">
+          <path d="M-21-14H55V42H-21Z" fill="#12232e" opacity=".4"/>
+          <g fill="#627782" stroke="#a8b6bc" stroke-width=".7"><path d="M-18 6H-13V64H-18Z M43 6H48V64H43Z"/><path d="M-18 40L4 53H12L-13 37Z M43 40L65 53H73L48 37Z"/><path d="M-17 59L6 53L-16 46Z M44 59L67 53L45 46Z"/></g><path d="M-13 36L8 49M48 36L69 49" stroke="#bcc7c9" stroke-width="2"/>
+          <path d="M0 0L-21-14V36L0 50Z" fill="#71858e" stroke="#b9c5c8" stroke-width=".8"/><path d="M-21-14H53L74 0H0Z" fill="url(#v50actop)" stroke="#d0dadb" stroke-width=".7"/><path d="M-17-11H51L65-2H-3Z" fill="#a8b5b9" stroke="#d5dfdf" stroke-width=".6"/>
+          <g stroke="#536b78" stroke-width="1.2" fill="none"><path d="M-17-7V31M-13-4V34M-9-1V37M-5 2V40M-1 5V43"/></g>
+          <rect width="74" height="50" rx="2" fill="url(#v50acfront)" stroke="#e1e7e5" stroke-width=".8"/><rect x="3" y="3" width="68" height="44" rx="1.5" fill="none" stroke="#8598a0" stroke-width=".7"/><circle cx="27" cy="25" r="23" fill="#687d87" stroke="#ecf0ea" stroke-width="1.2"/><circle cx="27" cy="25" r="21" fill="url(#v50fanwell)"/>
+          <path d="M54 10H66V40H54Z" fill="#81949d" stroke="#d4dcda" stroke-width=".6"/><g stroke="#536d7a" stroke-width="1.5"><path d="M57 12V37M61 12V37M65 12V37"/></g><rect x="53" y="5" width="12" height="3" rx="1" fill="#dce0d8"/><g fill="#526a77"><circle cx="4" cy="4" r="1"/><circle cx="70" cy="4" r="1"/><circle cx="4" cy="46" r="1"/><circle cx="70" cy="46" r="1"/></g><path d="M7 50V53H17V50M57 50V53H67V50" fill="#3f5765" stroke="#92a6b0" stroke-width=".6"/>
+          </g>
+          <!-- New conference chairs, defined separately from upper-floor furniture -->
+          <g id="v50chairback">
+          <ellipse cx="12" cy="13" rx="15" ry="4" fill="#18252d" opacity=".4"/>
+          <g stroke="#33434b" stroke-width="1.8" stroke-linecap="round"><path d="M3 1V13M21 1V13M12-5V10M4 12L12 9 21 12"/></g>
+          <path d="M0-3L19-3 27-8 8-8Z" fill="#88979d" stroke="#b2bec1" stroke-width=".6"/>
+          <path d="M0-3H19V2H0Z" fill="#43535d"/>
+          <path d="M19-3L27-8V-3L19 2Z" fill="#334650"/>
+          <path d="M0-20Q0-24 4-24H17Q21-24 21-20V-7Q21-4 17-4H4Q0-4 0-8Z" fill="url(#v50chair)" stroke="#a5b1b6" stroke-width=".7"/>
+          <path d="M3-20H18V-8H3Z" fill="#829095" opacity=".4"/>
+          <path d="M1-10V-1M21-10V-2M1-10L7-13M21-10L27-13" stroke="#485963" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g id="v50chairfront">
+          <ellipse cx="12" cy="14" rx="14" ry="4" fill="#17272f" opacity=".4"/>
+          <g stroke="#33444d" stroke-width="1.7"><path d="M3 0V13M22 0V13M8-4V8M27-5V7"/></g>
+          <path d="M0-20L8-24H26V-6L18-2H0Z" fill="url(#v50chair)" stroke="#a9b5ba" stroke-width=".7"/>
+          <path d="M0-20H18V-2H0Z" fill="#8a979c"/>
+          <path d="M18-20L26-24V-6L18-2Z" fill="#465b66"/>
+          <path d="M2-17H16V-6H2Z" fill="#75848b"/>
+          <path d="M18-20L26-24H8L0-20Z" fill="#a1adb0"/>
+          <path d="M-2-3H20L28-8H7Z" fill="#798a91" stroke="#b2bdc1" stroke-width=".5"/>
+          <path d="M-2-3V1H20V-3M20 1L28-4V-8" fill="#43545d"/>
+          <path d="M-2-13V-5M-2-13L5-16M22-13V-5M22-13L29-17" stroke="#435761" stroke-width="2.1" stroke-linecap="round"/>
+          </g>
+          </defs>
+          <ellipse cx="389" cy="475" rx="278" ry="41" fill="url(#v50shadow)"/>
+          <g opacity=".13" stroke="#93a5af" stroke-width=".7" fill="none"><path d="M35 482L355 307 720 482M40 482H720M40 459H720M115 510L435 335M200 510L520 335M285 510L605 335M370 510L690 335"/></g>
+          <g class="model">
+          <!-- Foundation -->
+          <path d="M125 457H510L635 391H250Z" fill="#68767d" stroke="#9aa5a8"/><path d="M125 457H510V469H125Z" fill="url(#v50con)"/><path d="M510 457L635 391V403L510 469Z" fill="#354b57"/>
+          <path d="M160 137L265 81H611V395L507 451H160Z" fill="url(#v50wall)"/>
+          <path d="M179 137L277 85V195L179 248Z M179 250L277 198V301L179 355Z M179 357L277 304V394L179 447Z" fill="#778589" opacity=".55"/>
+          <path d="M179 137L277 85V195L179 248Z M179 250L277 198V301L179 355Z M179 357L277 304V394L179 447Z" fill="url(#v50texture)"/>
+          <g fill="#88a5b4" stroke="#a3b7c0" stroke-width=".8" opacity=".8"><rect x="284" y="101" width="92" height="66"/><rect x="386" y="101" width="92" height="66"/><rect x="488" y="101" width="98" height="66"/><rect x="284" y="215" width="92" height="62"/><rect x="386" y="215" width="92" height="62"/><rect x="488" y="215" width="98" height="62"/></g>
+          <g stroke="#536c7b" stroke-width="2"><path d="M330 101V167M432 101V167M537 101V167M284 148H586M330 215V277M432 215V277M537 215V277M284 259H586"/></g>
+          <g stroke="#8f9da3" stroke-width=".7"><path d="M160 235H507L611 179H264Z M160 345H507L611 289H264Z M160 445H507L611 389H264Z" fill="#8d989b"/><path d="M160 235H507V248H160Z M160 345H507V358H160Z M160 445H507V457H160Z" fill="url(#v50con)"/><path d="M507 235L611 179V192L507 248Z M507 345L611 289V302L507 358Z M507 445L611 389V401L507 457Z" fill="#556d79"/></g>
+          <path d="M179 235H490L591 181H277Z M179 345H490L591 291H277Z M179 445H490L591 391H277Z" fill="url(#v50tile)"/>
+          <!-- Upper floor preserved -->
+          <g fill="#fff0d5"><rect x="203" y="148" width="110" height="4" rx="1"/><rect x="369" y="148" width="98" height="4" rx="1"/></g>
+          <path d="M203 152H313L345 234H181Z M369 152H467L490 234H345Z" fill="url(#v50light)"/>
+          <use href="#v50desk" x="330" y="177"/><use href="#v50desk" x="433" y="177"/><use href="#v50desk" x="209" y="201"/><use href="#v50desk" x="323" y="201"/>
+          <path d="M427 204H471L491 193H447Z" fill="#b1b3ab"/><rect x="427" y="204" width="44" height="28" fill="#838d8d"/><path d="M471 204L491 193V221L471 232Z" fill="#52646e"/><path d="M431 214H467M431 223H467" stroke="#596a72"/>
+          <!-- Coordinated cable containment -->
+          <g fill="none" stroke-linejoin="round">
+          <path d="M187 141H480M187 141V224M187 248V342M187 358V365H286" stroke="#34454d" stroke-width="10"/>
+          <path d="M187 141H480M187 141V224M187 248V342M187 358V365H286" stroke="#899da5" stroke-width="7"/>
+          <path d="M192 141H476" stroke="#d6c19a" stroke-width="2" stroke-dasharray="2 4"/>
+          <path d="M203 141V166M343 141V156M447 141V156M480 141V175" stroke="#a1aeb0" stroke-width="3"/>
+          <path class="current" d="M286 365H187V141H480V181" style="stroke:#ffd447;stroke-width:1.8"/>
+          <path d="M242 230H394" stroke="#677b85" stroke-width="5"/><path d="M242 229H394" stroke="#bec8c9" stroke-width="1"/>
+          </g>
+          <g fill="#d3d8d3" stroke="#74868e" stroke-width=".7"><rect x="195" y="166" width="15" height="13" rx="1"/><rect x="473" y="175" width="15" height="13" rx="1"/></g>
+          <g fill="#53646d"><path d="M199 169H201V174H199ZM204 169H206V174H204ZM477 178H479V183H477ZM482 178H484V183H482Z"/></g>
+          <!-- FIRST FLOOR: corrected interior only -->
+          <g class="first-floor-interior">
+          <!-- Solid wall return supporting screen, inward-facing surface -->
+          <path d="M424 283L480 253V320L424 350Z" fill="url(#v50partition)" stroke="#a0adb2" stroke-width=".8"/>
+          <path d="M424 283L480 253L486 256L430 286Z" fill="#b7c0bf"/>
+          <path d="M480 253L486 256V317L480 320Z" fill="#485e69"/>
+          <path d="M426 345L480 316" stroke="#455964" stroke-width="3"/>
+          <!-- Wall-mounted display facing seating -->
+          <g transform="translate(432 292) matrix(.9,-.482,0,1,0,0)">
+          <rect x="-2" y="1" width="53" height="34" rx="1.5" fill="#25333b" opacity=".4"/>
+          <path d="M0 0L3-2H52V31L49 33H0Z" fill="#17272f" stroke="#a5b2b8" stroke-width=".65"/>
+          <rect x="2" y="2" width="45" height="28" fill="url(#v50screen)"/>
+          <rect x="5" y="5" width="39" height="3" fill="#93b7c2" opacity=".6"/>
+          <g fill="none" stroke="#8ba5b2" stroke-width=".5"><path d="M8 12V25H40M8 16H40M8 21H40"/></g>
+          <g fill="#95bdcb"><rect x="13" y="20" width="5" height="5"/><rect x="22" y="16" width="5" height="9"/><rect x="31" y="11" width="5" height="14"/></g>
+          <path d="M5 4H17L5 25Z" fill="#d1e0e2" opacity=".07"/><circle cx="25" cy="31.5" r=".8" fill="#99bbaa"/>
+          </g>
+          <!-- AC mounted properly on left wall, above circulation space -->
+          <g transform="translate(191 279) matrix(.82,-.439,0,1,0,0)">
+          <rect x="0" y="2" width="66" height="19" rx="3" fill="#283c47" opacity=".38"/>
+          <path d="M0 0L4-4H66L63 0Z" fill="#e0e5e1" stroke="#d6dfdf" stroke-width=".6"/>
+          <path d="M63 0L66-4V12L63 17Z" fill="#879da7"/>
+          <rect width="63" height="17" rx="3" fill="url(#v50acfront)" stroke="#e4e8e4" stroke-width=".7"/>
+          <path d="M4 7H59" stroke="#b1bdbf" stroke-width=".65"/>
+          <path d="M5 12H58L55 15H8Z" fill="#435d69"/>
+          <path d="M9 13.5H54" stroke="#a0b2ba" stroke-width=".65"/>
+          <rect x="49" y="4" width="9" height="3.5" rx=".8" fill="#829b9d"/><text x="53.5" y="6.9" font-size="3.5" fill="#e0e7d9" text-anchor="middle">24</text>
+          <g class="air" fill="none" stroke="#b0d4de" stroke-width=".7" opacity=".7"><path d="M13 18Q17 23 12 28M29 18Q33 23 28 28M45 18Q49 23 44 28"/></g>
+          </g>
+          <!-- Ceiling duct retained but separated from the AC wall -->
+          <g stroke="#9faeb4" stroke-width=".9"><path d="M278 248V252M340 248V252M401 248V252"/></g>
+          <path d="M269 253H405L426 242H290Z" fill="#b3bec2" stroke="#c1cbce" stroke-width=".7"/><rect x="269" y="253" width="136" height="14" fill="url(#v50steel)" stroke="#a5b3b9" stroke-width=".7"/><path d="M405 253L426 242V256L405 267Z" fill="#4e626c"/>
+          <path d="M294 253V267M330 253V267M366 253V267M398 253V267" stroke="#536872" stroke-width="1.3"/>
+          <!-- Conference seating, back row -->
+          <use href="#v50chairback" transform="translate(267 294) scale(.82)"/>
+          <use href="#v50chairback" transform="translate(311 294) scale(.82)"/>
+          <use href="#v50chairback" transform="translate(355 294) scale(.82)"/>
+          <!-- Table shadow -->
+          <ellipse cx="321" cy="333" rx="91" ry="9" fill="#1e3038" opacity=".24"/>
+          <!-- Conference table with visible support structure -->
+          <path d="M243 316H355L405 290H293Z" fill="url(#v50wood)" stroke="#ccbfaa" stroke-width=".8"/>
+          <path d="M247 314H354L397 292H294Z" fill="none" stroke="#d4c6ad" stroke-width=".6" opacity=".55"/>
+          <path d="M243 316H355V321H243Z" fill="#756b5b"/><path d="M355 316L405 290V295L355 321Z" fill="#61594d"/>
+          <path d="M251 321V342M346 321V342M397 295V315" stroke="#35464e" stroke-width="3.8"/>
+          <path d="M251 334H346M346 334L397 307" stroke="#495a60" stroke-width="1.7"/>
+          <!-- Documents and table connection module -->
+          <path d="M268 308L284 299H302L286 308Z M327 308L343 299H361L345 308Z" fill="#dedbd0" stroke="#a8aba5" stroke-width=".5"/>
+          <path d="M275 305L284 301M334 305L343 301" stroke="#89989e" stroke-width=".6"/>
+          <path d="M315 305L325 300H336L326 305Z" fill="#465761" stroke="#b8c2c4" stroke-width=".5"/>
+          <!-- Front-row chairs, complete backrests and legs -->
+          <use href="#v50chairfront" transform="translate(262 335) scale(.76)"/>
+          <use href="#v50chairfront" transform="translate(305 335) scale(.76)"/>
+          <use href="#v50chairfront" transform="translate(348 335) scale(.76)"/>
+          </g>
+          <!-- Ground floor retained -->
+          <use href="#v50panel" x="199" y="372"/><use href="#v50panel" x="254" y="372"/><path d="M192 365H320" stroke="#465c68" stroke-width="10"/><path d="M192 363H320" stroke="#b2c1c8" stroke-width="5" stroke-dasharray="2 4"/><path d="M211 365V373M266 365V373M286 365V373" stroke="#c59a6c" stroke-width="2.2"/>
+          <rect x="431" y="401" width="48" height="33" rx="7" fill="url(#v50steel)"/><ellipse cx="432" cy="417" rx="13" ry="16" fill="#627f8c" stroke="#b5c6cd"/><g stroke="#415c69" stroke-width="1.5"><path d="M445 402V432M451 402V432M457 402V432M463 402V432M469 402V432"/></g><path d="M479 418H491V390" fill="none" stroke="#7896a5" stroke-width="8" stroke-linejoin="round"/><path d="M424 434H492V440H424Z" fill="#9eacaf"/>
+          <!-- Straight supported service riser -->
+          <g fill="none" stroke-linejoin="round"><path d="M370 113H467V386H431V401" stroke="#273c46" stroke-width="12"/><path d="M370 113H467V386H431V401" stroke="#6d9cae" stroke-width="8"/><path d="M370 113H465V384H429V401" stroke="#bad4da" stroke-width="1.3"/><path class="water" d="M431 401V386H467V113H370" stroke="#b8e4f4" stroke-width="2"/></g>
+          <g fill="#b9c6c9" stroke="#526b76" stroke-width=".6"><rect x="460" y="171" width="14" height="6" rx="1"/><rect x="460" y="234" width="14" height="6" rx="1"/><rect x="460" y="338" width="14" height="6" rx="1"/><rect x="460" y="370" width="14" height="6" rx="1"/></g>
+          <g transform="translate(467 375)"><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#b0b9b8"/><path d="M0 0H14" stroke="#879b9e" stroke-width="2"/><rect x="11" y="-3" width="8" height="6" rx="1" fill="#a0bdad" stroke="#4d6a64"/></g>
+          <!-- Columns and facade -->
+          <rect x="160" y="136" width="19" height="309" fill="url(#v50con)"/><path d="M179 136L190 130V439L179 445Z" fill="#536975"/><rect x="489" y="136" width="18" height="309" fill="url(#v50con)"/><path d="M507 136L518 130V439L507 445Z" fill="#405761"/><rect x="160" y="136" width="19" height="309" fill="url(#v50texture)"/>
+          <path d="M518 137L611 87V389L518 439Z" fill="url(#v50glass)" stroke="#9eb5c1" stroke-width="1.2"/>
+          <g fill="none" stroke="#a8bac3" stroke-width="1.2" opacity=".7"><path d="M549 120V423M580 103V406M518 183L611 133M518 235L611 185M518 248L611 198M518 293L611 243M518 345L611 295M518 358L611 308M518 399L611 349"/></g><path d="M527 133L535 129V430L527 434Z M562 114L570 110V411L562 415Z" fill="#d3e6ef" opacity=".15"/>
+          <path d="M550 132L610 100V387L550 420Z" fill="#2d414c" stroke="#a6b9c0" stroke-width=".8"/>
+          <g transform="translate(552 154) matrix(.85,-.456,0,1,0,0) scale(.75)"><use href="#v50acbody"/><g transform="translate(27 25) scale(.84)"><g data-rotor="420"><use href="#v50blades"/></g><circle r="5.5" fill="#718895" stroke="#c0cdd1" stroke-width=".8"/><use href="#v50grille" transform="scale(1.05)"/><circle r="3" fill="#b3c0c5"/></g></g>
+          <g transform="translate(552 262) matrix(.85,-.456,0,1,0,0) scale(.75)"><use href="#v50acbody"/><g transform="translate(27 25) scale(.84)"><g data-rotor="480"><use href="#v50blades"/></g><circle r="5.5" fill="#718895" stroke="#c0cdd1" stroke-width=".8"/><use href="#v50grille" transform="scale(1.05)"/><circle r="3" fill="#b3c0c5"/></g></g>
+          <g transform="translate(552 362) matrix(.85,-.456,0,1,0,0) scale(.75)"><use href="#v50acbody"/><g transform="translate(27 25) scale(.84)"><g data-rotor="390"><use href="#v50blades"/></g><circle r="5.5" fill="#718895" stroke="#c0cdd1" stroke-width=".8"/><use href="#v50grille" transform="scale(1.05)"/><circle r="3" fill="#b3c0c5"/></g></g>
+          <g class="facade-screen"><path d="M544 136L614 98V390L544 428Z" fill="#6b7b82" stroke="#bec9cb" stroke-width="1.2"/><path d="M548 133.8V425.8" stroke="#3b505b" stroke-width="2.8"/><path d="M549 133.8V425.8" stroke="#a0aeb0" stroke-width=".65"/><path d="M553 131.1V423.1" stroke="#3b505b" stroke-width="2.8"/><path d="M554 131.1V423.1" stroke="#a0aeb0" stroke-width=".65"/><path d="M558 128.4V420.4" stroke="#3b505b" stroke-width="2.8"/><path d="M559 128.4V420.4" stroke="#a0aeb0" stroke-width=".65"/><path d="M563 125.7V417.7" stroke="#3b505b" stroke-width="2.8"/><path d="M564 125.7V417.7" stroke="#a0aeb0" stroke-width=".65"/><path d="M568 123.0V415.0" stroke="#3b505b" stroke-width="2.8"/><path d="M569 123.0V415.0" stroke="#a0aeb0" stroke-width=".65"/><path d="M573 120.3V412.3" stroke="#3b505b" stroke-width="2.8"/><path d="M574 120.3V412.3" stroke="#a0aeb0" stroke-width=".65"/><path d="M578 117.5V409.5" stroke="#3b505b" stroke-width="2.8"/><path d="M579 117.5V409.5" stroke="#a0aeb0" stroke-width=".65"/><path d="M583 114.8V406.8" stroke="#3b505b" stroke-width="2.8"/><path d="M584 114.8V406.8" stroke="#a0aeb0" stroke-width=".65"/><path d="M588 112.1V404.1" stroke="#3b505b" stroke-width="2.8"/><path d="M589 112.1V404.1" stroke="#a0aeb0" stroke-width=".65"/><path d="M593 109.4V401.4" stroke="#3b505b" stroke-width="2.8"/><path d="M594 109.4V401.4" stroke="#a0aeb0" stroke-width=".65"/><path d="M598 106.7V398.7" stroke="#3b505b" stroke-width="2.8"/><path d="M599 106.7V398.7" stroke="#a0aeb0" stroke-width=".65"/><path d="M603 104.0V396.0" stroke="#3b505b" stroke-width="2.8"/><path d="M604 104.0V396.0" stroke="#a0aeb0" stroke-width=".65"/><path d="M608 101.3V393.3" stroke="#3b505b" stroke-width="2.8"/><path d="M609 101.3V393.3" stroke="#a0aeb0" stroke-width=".65"/><path d="M613 98.5V390.5" stroke="#3b505b" stroke-width="2.8"/><path d="M614 98.5V390.5" stroke="#a0aeb0" stroke-width=".65"/><g stroke="#acb9bd" fill="none" stroke-width="1.8"><path d="M544 236L614 198M544 345L614 307"/></g></g>
+          <!-- Rooftop retained -->
+          <path d="M160 126H507L611 70H264Z" fill="#98a6a9" stroke="#c1cbce"/><path d="M160 126H507V139H160Z" fill="url(#v50con)"/><path d="M507 126L611 70V83L507 139Z" fill="#536c79"/><path d="M173 122H494L598 66H277Z" fill="url(#v50tile)"/><path d="M167 122V112L269 57H611V70L600 76V67H272L179 118V122Z" fill="#a4b0b5" stroke="#bdc9ca" stroke-width=".8"/>
+          <ellipse cx="304" cy="112" rx="42" ry="10" fill="#24353f" opacity=".35"/><path d="M273 74V103A31 12 0 0 0 335 103V74Z" fill="url(#v50steel)" stroke="#9babb2"/><ellipse cx="304" cy="74" rx="31" ry="12" fill="#b6c5c9" stroke="#d5dfdf"/><ellipse cx="304" cy="71" rx="11" ry="4.5" fill="#6b828e"/><path d="M273 86A31 12 0 0 0 335 86M273 97A31 12 0 0 0 335 97" stroke="#5e7783" stroke-width="1.2" fill="none"/><path d="M335 102H370V114" stroke="#7895a4" stroke-width="7" fill="none"/>
+          <path d="M378 116H461L504 93H421Z" fill="#354b56" opacity=".4"/><path d="M382 90H461L501 69H422Z" fill="#c1cccf" stroke="#d2dada"/><rect x="382" y="90" width="79" height="26" fill="url(#v50steel)"/><path d="M461 90L501 69V95L461 116Z" fill="#647e8a"/><g stroke="#4d626d" stroke-width="1.1"><path d="M388 94V112M394 94V112M400 94V112M406 94V112M412 94V112M418 94V112M424 94V112M430 94V112M436 94V112M442 94V112M448 94V112M454 94V112"/></g>
+          <g transform="translate(442 80) scale(1 .37)"><circle r="24.5" fill="#71838b" stroke="#e0e6e4" stroke-width="1.2"/><circle r="22.8" fill="url(#v50fanwell)"/><g data-rotor="340"><use href="#v50blades" transform="scale(.93)"/></g><circle r="5" fill="#80949d" stroke="#d2dcdd"/><use href="#v50grille"/><circle r="2.5" fill="#bdcacc"/></g>
+          <g stroke="#99abb1" stroke-width=".7"><path d="M469 91L495 77M469 96L495 82M469 101L495 87M469 106L495 92"/></g>
+          <path d="M520 84H559L581 72H542Z" fill="#bac4c4"/><rect x="520" y="84" width="39" height="29" fill="#8799a1"/><path d="M559 84L581 72V101L559 113Z" fill="#4f6874"/><rect x="529" y="91" width="22" height="22" fill="#4d626d"/><g stroke="#c1cfd1" stroke-width="1.1" fill="none"><path d="M174 123V107M226 123V107M278 123V107M330 123V107M382 123V107M434 123V107M486 123V107M174 107H486M174 114H486"/></g>
+          <!-- Purifier aligned to the left wall, below the existing AC -->
+          <g class="future" aria-hidden="true">
+            <g class="purifier-fixture" transform="translate(198 305) matrix(.82,-.439,0,1,0,0)">
+              <path d="M2 13H-8V4" stroke="#324752" stroke-width="3.5" stroke-linejoin="round"/>
+              <path class="route" d="M-8 4V13H2" stroke="#dfc47d" stroke-width="1.5" stroke-linejoin="round"/>
+              <rect x="2" y="3" width="37" height="28" rx="2" fill="#213740" opacity=".48"/>
+              <path d="M1 1L4-2H37L34 1Z" fill="#b5c3c7" stroke="#c6d0d0" stroke-width=".65"/>
+              <path d="m34 1 3-3v27l-3 3Z" fill="#4d6470" stroke="#8296a0" stroke-width=".55"/>
+              <rect width="34" height="28" rx="2" fill="url(#v50steel)" stroke="#bcc8ca" stroke-width=".7"/>
+              <path d="M3 3H31M3 9H31" stroke="#e1e7e6" stroke-opacity=".48" stroke-width=".6"/>
+              <path d="M6 5.5h7" stroke="#566d77" stroke-width=".9" stroke-linecap="round"/><circle cx="28" cy="5.9" r="1.5" fill="#b3d6bc"/>
+              <rect x="6.5" y="10.5" width="21" height="15.5" rx="2" fill="#2d454f" stroke="#acbec4" stroke-width=".6"/>
+              <path d="M14.5 13H18V15" stroke="#c6d4d6" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.5 18.5H22l-1 6h-6.5Z" fill="#b9d2da" fill-opacity=".30" stroke="#d9e8ea" stroke-width=".65"/>
+              <path class="purifier-stream" d="M18 15.5v5" stroke="#b1e4f5" stroke-width=".9" stroke-linecap="round"/><path class="purifier-water" d="M14.25 20h7l-.55 4.2h-5.7Z" fill="#8ac7da"/>
+              <path d="M3 26.5H32L35 28.5H0Z" fill="#aab9bd" stroke="#c5cfd0" stroke-width=".55"/><path d="M0 28.5H35V30H0Z" fill="#445c67"/>
+            </g>
+          </g>
+          <!-- Existing inspection markers -->
+          <g class="marker" data-point="0" role="button" tabindex="0" aria-pressed="false" aria-labelledby="why-engineered-point-0"><circle cx="302" cy="164" r="21" fill="transparent"/><circle class="ring" cx="302" cy="164" r="21" fill="none" stroke="#e3c16d"/><circle cx="302" cy="164" r="11" fill="#e3c16d" stroke="#f1d1b9"/><use href="#i-why-check" x="293" y="155" width="18" height="18" color="#352b24"/></g>
+          <g class="marker" data-point="1" role="button" tabindex="0" aria-pressed="false" aria-labelledby="why-engineered-point-1"><circle cx="467" cy="375" r="21" fill="transparent"/><circle class="ring" cx="467" cy="375" r="21" fill="none" stroke="#e3c16d"/><circle cx="467" cy="375" r="11" fill="#e3c16d" stroke="#f1d1b9"/><use href="#i-why-check" x="458" y="366" width="18" height="18" color="#352b24"/></g>
+          <g class="marker" data-point="2" role="button" tabindex="0" aria-pressed="false" aria-labelledby="why-engineered-point-2"><circle cx="147" cy="314" r="21" fill="transparent"/><circle class="ring" cx="147" cy="314" r="20" fill="none" stroke="#e3c16d"/><circle cx="147" cy="314" r="11" fill="#e3c16d" stroke="#f1d1b9"/><use href="#i-why-check" x="138" y="305" width="18" height="18" color="#352b24"/></g>
+          <g class="marker" data-point="3" role="button" tabindex="0" aria-pressed="false" aria-labelledby="why-engineered-point-3"><circle cx="613" cy="260" r="21" fill="transparent"/><circle class="ring" cx="613" cy="260" r="23" fill="none" stroke="#e3c16d"/><circle cx="613" cy="260" r="11" fill="#e3c16d" stroke="#f1d1b9"/><use href="#i-why-check" x="604" y="251" width="18" height="18" color="#352b24"/></g>
+          </g>
+          </svg>
+          <span class="why-purifier-label" data-t="whyPurifier">Water purifier</span>
+          <button class="why-reset" type="button" data-t="whyFull" hidden>Full building</button>
+        </div>
+        <figcaption>
+          <h3 id="why-engineered-heading" data-t="whyEngineered">Everpower’s work stays premium</h3>
+          <ul class="why-points">
+            <li class="why-point"><svg class="why-point-icon" aria-hidden="true"><use href="#i-why-check"></use></svg><span id="why-engineered-point-0" data-t="whyWiringBenefit">Coordinated cable routing</span></li>
+            <li class="why-point"><svg class="why-point-icon" aria-hidden="true"><use href="#i-why-check"></use></svg><span id="why-engineered-point-1" data-t="whyWaterBenefit">Maintenance access planned</span></li>
+            <li class="why-point"><svg class="why-point-icon" aria-hidden="true"><use href="#i-why-check"></use></svg><span id="why-engineered-point-2" data-t="whyUpgradeBenefit">Ready for future upgrades</span></li>
+            <li class="why-point"><svg class="why-point-icon" aria-hidden="true"><use href="#i-why-check"></use></svg><span id="why-engineered-point-3" data-t="whyExteriorBenefit">Refined finish</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+      </div>
+      <div class="why-summary">
+        <p data-t="whyCoordination">We plan electrical, plumbing, HVAC, and building automation together before installation begins.</p>
+        <a class="button primary" href="#contact" data-t="whyReview">Review my plans</a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="services" tabindex="-1" aria-labelledby="core-services-title" data-motion-region>
+      <div class="section-intro" data-reveal>
+        <h2 class="eyebrow section-kicker" id="core-services-title" data-t="processLabel">Core Services</h2>
+        <h3 class="section-lead" id="process-title" data-t="processTitle">End-to-End Servicing</h3>
+        <div class="process-intro">
+          <p class="process-promise" data-t="processPromise">One team from planning through maintenance.</p>
+          <p data-t="processIntro">Our engineers plan your electrical, plumbing, and HVAC systems together. We check the installation against the approved drawings and test the systems before handover.</p>
+        </div>
+      </div>
+      <div id="process" tabindex="-1">
+        <div class="epRestore" id="process-animation" hidden>
+          <div class="canvas">
+            <canvas id="process-scene" width="1600" height="760" role="img" aria-labelledby="process-title" aria-describedby="process-illustration-description"></canvas>
+            <div class="rail" role="group" aria-labelledby="process-title">
+              <div class="base" aria-hidden="true"><div class="progress"></div></div>
+              <button class="step" type="button" aria-labelledby="process-label-1" aria-controls="step-detail"><span class="checkpoint" aria-hidden="true"></span><span class="number" aria-hidden="true">01</span></button>
+              <button class="step" type="button" aria-labelledby="process-label-2" aria-controls="step-detail"><span class="checkpoint" aria-hidden="true"></span><span class="number" aria-hidden="true">02</span></button>
+              <button class="step" type="button" aria-labelledby="process-label-3" aria-controls="step-detail"><span class="checkpoint" aria-hidden="true"></span><span class="number" aria-hidden="true">03</span></button>
+              <button class="step" type="button" aria-labelledby="process-label-4" aria-controls="step-detail"><span class="checkpoint" aria-hidden="true"></span><span class="number" aria-hidden="true">04</span></button>
+              <button class="step" type="button" aria-labelledby="process-label-5" aria-controls="step-detail"><span class="checkpoint" aria-hidden="true"></span><span class="number" aria-hidden="true">05</span></button>
+            </div>
+            <div class="labels">
+              <span id="process-label-1" data-step-label></span>
+              <span id="process-label-2" data-step-label></span>
+              <span id="process-label-3" data-step-label></span>
+              <span id="process-label-4" data-step-label></span>
+              <span id="process-label-5" data-step-label></span>
+            </div>
+            <div class="process-detail" id="step-detail" aria-live="off" aria-atomic="true" hidden><p></p><p class="step-output"></p></div>
+          </div>
+        </div>
+        <p class="sr-only" id="process-illustration-description"></p>
+        <noscript><ol><li>Plan and design the building systems</li><li>Prepare the quantities, estimate, and schedule</li><li>Install and verify against the approved drawings</li><li>Test and hand over the systems</li><li>Maintain and support the building</li></ol></noscript>
+      </div>
+      <a class="button primary process-cta" id="process-contact" href="#contact" data-t="processCta">Discuss your project</a>
+
+    </section>
+
+    <section class="section wrap" id="automation" tabindex="-1" aria-labelledby="automation-title" data-motion-region>
+      <div class="automation-copy" data-reveal>
+        <h2 class="section-lead" id="automation-title" data-t="automationTitle">Smart Controls for Homes &amp; Buildings</h2>
+        <div class="process-intro">
+          <p class="process-promise" data-t="automationLead">Tell us what you want to control and who needs access.</p>
+          <p data-t="automationIntro">Everpower designs and installs a system around how your home or building operates.</p>
+        </div>
+      </div>
+      <iframe class="automation-demo-frame" src="pages/smart-living-animation.html" title="Interactive smart living room controls" loading="lazy"></iframe>
+      <a class="button primary process-cta" href="#contact" data-t="automationCta">Design my smart space</a>
+    </section>
+
+    <section class="section wrap" id="fire-protection" tabindex="-1" aria-labelledby="fire-protection-title" data-motion-region>
+      <div data-reveal>
+        <h2 class="section-lead" id="fire-protection-title" data-t="fireProtectionTitle">Fire Protection Systems</h2>
+        <div class="process-intro">
+          <p class="process-promise" data-t="fireProtectionPromise">Plan fire protection into the building from the start.</p>
+          <p data-t="fireProtectionIntro">Everpower installs firefighting pipework for sprinkler and hydrant systems. We coordinate pipe routes with the other building services to fit your project layout.</p>
+        </div>
+        <div class="fire-animation" data-fire-animation>
+          <div class="fire-stage"><canvas role="img" aria-label="Animated isometric warehouse cutaway showing a localized fire, alarm beacon and sprinkler response"></canvas></div>
+          <p class="fire-status" data-fire-status aria-live="polite">NORMAL OPERATION</p>
+          <div class="fire-legend" aria-hidden="true"><span><i></i>Fire network</span><span><i></i>Sprinkler spray</span><span><i></i>Localized fire</span></div>
+        </div>
+        <a class="button primary process-cta" href="#contact" data-t="fireProtectionCta">Discuss fire protection</a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="service-catalogue" aria-labelledby="services-title" data-motion-region>
+      <div class="section-intro" data-reveal><h2 id="services-title" data-t="servicesTitle">Other Services</h2></div>
+      <ul class="service-list" id="service-list" role="list"></ul>
+      <noscript>
+        <ul>
+          <li>MEP Consulting, BOQ &amp; Blueprint Design</li>
+          <li>Electrical Contracting, HT/LT &amp; Panel Boards</li>
+          <li>Plumbing &amp; Sanitary Piping</li>
+          <li>Mechanical &amp; HVAC Ducting</li>
+        </ul>
+        <a class="text-link" href="#contact">Talk to our engineers</a>
+      </noscript>
+    </section>
+
+    <section class="section contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
+      <div class="wrap contact-layout">
+        <div class="contact-copy" data-reveal>
+          <p class="eyebrow" data-t="contactLabel">PROJECT CONSULTATION</p>
+          <h2 id="contact-title" data-t="contactTitle">Let’s talk about<br>your project.</h2>
+          <p data-t="contactIntro">Tell us what you’re building and where you are in the process. If you’re still shaping the scope, a short note is enough to get started.</p>
+          <div class="contact-links">
+            <a id="direct-whatsapp" href="https://wa.me/916381413466?text=Hello%20Everpower%2C%20I%27d%20like%20to%20discuss%20an%20MEP%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-chat"></use></svg><span><strong>WhatsApp</strong><small>+91 63814 13466</small></span></a>
+            <a href="tel:+916381413466"><svg aria-hidden="true"><use href="#i-phone"></use></svg><span><strong data-t="call">Call our team</strong><small>+91 63814 13466</small></span></a>
+            <a href="mailto:everpowerengineers@gmail.com"><svg aria-hidden="true"><use href="#i-mail"></use></svg><span><strong data-t="emailTeam">Email our team</strong><small>everpowerengineers@gmail.com</small></span></a>
+          </div>
+        </div>
+        <form class="inquiry" id="inquiry" aria-labelledby="inquiry-title">
+          <h3 id="inquiry-title" data-t="inquiryTitle">Share your project brief</h3>
+          <div class="fields">
+            <label><span data-t="name">Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+            <label><span data-t="company">Company or project</span><input name="company" autocomplete="organization" required maxlength="120"></label>
+            <label><span data-t="phone">Phone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel" required maxlength="32"></label>
+            <label><span data-t="email">Work email (optional)</span><input name="email" type="email" autocomplete="email" maxlength="160"></label>
+            <label><span data-t="projectType">Project type</span><select name="sector" required><option value="" data-t="selectSector">Select a project type</option><option value="industrial" data-t="industrial">Industrial</option><option value="commercial" data-t="commercial">Commercial</option><option value="residential" data-t="residential">Luxury residential</option></select></label>
+            <label><span data-t="scope">What do you need?</span><select name="scope" required><option value="" data-t="selectScope">Select a service scope</option><option value="consulting" data-t="consultingOption">Consulting</option><option value="execution" data-t="executionOption">Execution</option><option value="both" data-t="bothOption">Consulting and execution</option><option value="unsure" data-t="unsureOption">Help deciding</option></select></label>
+            <label class="wide"><span data-t="notes">Project note (optional)</span><textarea name="notes" rows="3" maxlength="650" data-placeholder="notesPlaceholder" placeholder="Site location, project stage or target handover"></textarea></label>
+          </div>
+          <p id="inquiry-help" class="form-help" data-t="formHelp">Review your message in WhatsApp or email before sending it.</p>
+          <div class="actions"><button type="submit" class="button primary" value="whatsapp" aria-describedby="inquiry-help" data-t="sendWhatsApp">Continue in WhatsApp</button><button type="submit" class="button outline" value="email" data-t="sendEmail">Use email</button></div>
+          <p id="inquiry-status" class="form-status" aria-live="polite" hidden></p>
+          <a id="inquiry-fallback" class="text-link" hidden></a>
+          <noscript><p>Use the direct WhatsApp or email links to share your brief.</p></noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-row">
+    <a class="brand" href="#top" aria-label="Everpower Electric home"><span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt="" width="2806" height="723"></span><span><strong>Everpower Electric</strong><small>Engineers &amp; Associate</small></span></a>
+    <p data-t="address">Erode 638012, Tamil Nadu, India</p>
+    <a class="text-link" href="#top" data-t="backTop">Back to top</a>
+  </div></footer>
+  <button class="icon-button assistant-trigger" id="assistant-trigger" type="button" aria-label="Quick project answers" aria-expanded="false" aria-controls="assistant"><svg aria-hidden="true"><use href="#i-chat"></use></svg></button>
+  <aside id="assistant" class="assistant" aria-labelledby="assistant-title" hidden>
+    <div class="assistant-top"><h2 id="assistant-title" data-t="quickAnswers">Quick project answers</h2><button class="icon-button" type="button" id="assistant-close" aria-label="Close project answers">×</button></div>
+    <div class="assistant-body">
+      <div class="assistant-questions" id="assistant-questions"></div>
+      <p id="assistant-answer" aria-live="polite" data-t="assistantIntro">Choose a question to learn more about working with Everpower.</p>
+      <a href="#contact" class="button primary" id="assistant-contact" data-t="heroCta">Talk to our engineers</a>
+    </div>
+  </aside>
+</body>
+</html>
+
+

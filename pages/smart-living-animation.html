@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Everpower — 3D Smart Living</title>
+
+<style>
+:root{--bg:#101113;--panel:#17191d;--line:#303238;--gold:#ffd447;--text:#f8f7f2;--muted:#9b9da4;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:transparent;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{padding:clamp(14px,2.4vw,34px)}
+.page{max-width:1440px;margin:auto}
+.top{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 20px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+h1{font-size:clamp(24px,3vw,38px);font-weight:550;letter-spacing:-.04em;margin:0}
+.sub{color:var(--muted);font-size:13px;margin-top:8px}
+.live{border:1px solid var(--line);padding:9px 12px;border-radius:99px;color:#c9cbd0;font-size:11px;white-space:nowrap}
+.live:before{content:"";display:inline-block;width:7px;height:7px;background:#8bd6a6;border-radius:50%;margin-right:8px;box-shadow:0 0 10px #8bd6a6}
+.layout{display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,48px)}
+.scene-card,.control-card{background:linear-gradient(145deg,#1b1d21,#141619);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}
+.scene-head{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid #292b30;gap:12px}
+.scene-head strong{font-size:13px;font-weight:550}
+.scene-head span{font-size:11px;color:var(--muted)}
+.scene-wrap{position:relative;width:100%;height:clamp(420px,56vw,660px);min-height:340px;background:transparent;overflow:hidden}
+#scene{display:block;width:100%;height:100%;touch-action:pan-y;outline:none}
+.scene-foot{padding:12px 17px;border-top:1px solid #292b30;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#e8c95a;font-size:clamp(12px,1.1vw,14px)}
+.control-card{padding:6px 4px;border-radius:0;background:none;border:0;box-shadow:none;max-height:690px;overflow:auto;scrollbar-width:thin;scrollbar-color:#484b52 transparent}
+.control-card:before{display:none}
+.control-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.control-top strong{font-size:15px;font-weight:550}
+.home-pill{font-size:10px;color:var(--gold);border:1px solid #ffd44755;border-radius:99px;padding:6px 9px}
+.group-title{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#8e9199;margin:18px 0 9px}
+.device{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #2b2d32}
+.device:last-of-type{border-bottom:0}
+.device-icon{width:35px;height:35px;border-radius:10px;background:#25282d;display:grid;place-items:center;color:#d8d9dd;flex:none}
+.device-copy{min-width:0;flex:1}
+.device-copy b{font-size:12px;font-weight:500;display:block}
+.device-copy small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+.switch{width:42px;height:24px;border:0;border-radius:99px;background:#3b3e45;padding:3px;cursor:pointer;flex:none;transition:background .2s}
+.switch:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#f5f3ed;transition:transform .2s}
+.switch[aria-checked="true"]{background:var(--gold)}
+.switch[aria-checked="true"]:after{transform:translateX(18px);background:#28251a}
+.range-row{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#d5d6da;margin:10px 0}
+.range-row output{color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer}
+.temp-box{padding:13px 12px;background:#ffffff0a;border:0;border-radius:12px;margin-top:8px}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}
+.quick{background:#ffffff0a;border:0;color:#e9e8e2;border-radius:9px;padding:11px 8px;font-size:11px;cursor:pointer;transition:.18s}
+.quick:hover{border-color:#8b7740;color:var(--gold)}
+.quick:active{transform:scale(.98)}
+.status{margin-top:16px;padding-top:13px;border-top:1px solid #2b2d32;color:var(--muted);font-size:10px;display:flex;justify-content:space-between}
+.status b{color:#9bd8ad;font-weight:500}
+.scene-card{background:none;border:0;border-radius:0;overflow:visible;flex:0 1 auto;min-width:0;width:calc(clamp(420px,calc(100svh - 170px),700px)*1.2)}
+.scene-head,.scene-foot{border:0}
+.scene-foot{justify-content:flex-start}
+.scene-wrap{background:none}
+.scene-wrap{height:clamp(420px,calc(100svh - 170px),700px);min-height:0}
+.phone-wrap{display:flex;justify-content:center;flex:none}
+.phone{position:relative;flex:none;width:clamp(250px,24vw,310px);height:clamp(520px,calc(100svh - 170px),660px);padding:8px;border-radius:42px;background:#0b0c0e;outline:1px solid #3a3d44;outline-offset:-1px;box-shadow:0 24px 60px #0009}
+.phone .control-card{height:100%;max-height:none;padding:34px 16px 22px;border-radius:34px;background:linear-gradient(160deg,#1d2024,#121417);overflow:auto;scrollbar-width:none}
+.phone .control-card::-webkit-scrollbar{display:none}
+.notch{position:absolute;z-index:2;top:15px;left:50%;width:78px;height:20px;margin-left:-39px;border-radius:12px;background:#0b0c0e}
+.homebar{position:absolute;z-index:2;bottom:15px;left:50%;width:96px;height:4px;margin-left:-48px;border-radius:4px;background:#5a5e66}
+.phone .device{padding:9px 0}
+.phone .group-title{margin:12px 0 4px}
+.phone .temp-box{padding:10px 12px;margin-top:4px}
+.phone .quick-actions{margin-top:12px}
+.phone .status{margin-top:10px;padding-top:10px}
+.scrollhint{position:absolute;z-index:3;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:#101113e6;outline:1px solid #ffd44766;outline-offset:-1px;color:var(--gold);font-size:10px;letter-spacing:.04em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s}
+.phone.hint .scrollhint{opacity:1}
+.scrollhint i{font-style:normal;display:inline-block;animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.phone.has-more:after{content:"";position:absolute;z-index:1;left:8px;right:8px;bottom:8px;height:78px;border-radius:0 0 34px 34px;background:linear-gradient(transparent,#121417);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.scrollhint i{animation:none}}
+@media(max-width:760px),(max-height:560px) and (orientation:landscape){
+ body{padding:8px 12px;overflow-x:hidden}
+ .page{display:flex;flex-direction:column;height:calc(100svh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+ .top{margin:0 0 2px;align-items:center}
+ .eyebrow{font-size:9px;margin-bottom:3px}
+ h1{font-size:19px}
+ .sub,.scene-head,.legend{display:none}
+ .live{font-size:9px;padding:6px 8px}
+ .layout{display:flex;flex-direction:column;flex:1;min-height:0;gap:8px;align-items:stretch;justify-content:center}
+ .scene-card{flex:0 1 auto;width:auto;min-height:0;aspect-ratio:12.4/10.4;display:flex;flex-direction:column}
+ .scene-wrap{flex:1;height:auto;min-height:0;margin-bottom:0}
+ #scene{position:absolute;inset:0}
+ .scene-foot{padding:clamp(8px,calc(8px + (760px - 100vw)/20),28px) 0 0;justify-content:center}
+ .phone-wrap{flex:none;justify-content:center}
+ .phone{width:min(100%,clamp(336px,70vw,600px));height:auto;aspect-ratio:2.1/1;container-type:inline-size;padding:6px;border-radius:26px}
+ .notch{top:50%;left:6px;margin:-26px 0 0;width:12px;height:52px;border-radius:0 8px 8px 0}
+ .homebar{top:50%;bottom:auto;left:auto;right:12px;margin:-24px 0 0;width:4px;height:48px}
+ .phone .control-card{padding:8px 18px 8px 22px;border-radius:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.9fr);grid-template-rows:1fr 1fr;gap:6px;overflow:hidden}
+ .control-top,.group-title,.status,.device-copy small,.range-row span,.quick .l,.scrollhint,.phone:after{display:none}
+ .phone .device{position:relative;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:6px;border:0;border-radius:10px;background:#ffffff0a;min-width:0}
+ .device-icon{width:clamp(20px,6cqw,30px);height:clamp(20px,6cqw,30px);border-radius:7px;font-size:11px;background:#ffffff0d}
+ .device-copy b{font-size:clamp(10px,3.1cqw,15px);line-height:1.15}
+ .switch{position:absolute;inset:0;width:100%;height:100%;background:transparent!important;border-radius:10px;padding:0}
+ .switch:after{display:none}
+ .device:has(.switch[aria-checked="true"]){outline:1px solid #ffd44799;outline-offset:-1px;background:#ffd4470f}
+ .device:has(.switch[aria-checked="true"]) b{color:var(--gold)}
+ .phone .temp-box{grid-column:4;grid-row:1;display:flex;flex-direction:column;justify-content:center;background:none;padding:0;margin:0}
+ .range-row{margin:0}
+ .range-row output{width:100%;text-align:center;font-size:clamp(16px,5cqw,26px)}
+ .phone .quick-actions{grid-column:4;grid-row:2;grid-template-columns:1fr;gap:5px;margin:0}
+ .quick{padding:0;font-size:clamp(10px,3cqw,15px)}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .layout{flex-direction:row;align-items:center;gap:12px}
+ .scene-card{align-self:stretch;flex:1;aspect-ratio:auto}
+ .phone-wrap{flex:0 0 min(46vw,400px)}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+<div class="page">
+
+
+<main class="layout">
+<section class="scene-card">
+
+<div class="scene-wrap"><canvas id="scene" aria-label="Interactive isometric 3D smart living room"></canvas></div>
+<div class="scene-foot">
+
+<span class="mono" id="sceneStatus">Smart controls</span>
+</div>
+</section>
+
+<aside class="phone-wrap"><div class="phone"><i class="notch"></i><div class="scrollhint" aria-hidden="true"><span>Scroll down for more options</span><i>↓</i></div>
+<div class="control-card">
+<div class="control-top"><strong>Home controls</strong><span class="home-pill">MY HOME</span></div>
+<div class="group-title">Lighting</div>
+<div class="device"><div class="device-icon">☼</div><div class="device-copy"><b>Main lights</b><small id="lightLabel"></small></div><button class="switch" data-control="lights" role="switch" aria-checked="false" aria-label="Toggle main lights"></button></div>
+<div class="device"><div class="device-icon">◉</div><div class="device-copy"><b>Accent lamp</b><small id="lampLabel"></small></div><button class="switch" data-control="lamp" role="switch" aria-checked="false" aria-label="Toggle accent lamp"></button></div>
+<div class="group-title">Appliances</div>
+<div class="device"><div class="device-icon">✣</div><div class="device-copy"><b>Ceiling fan</b><small id="fanLabel"></small></div><button class="switch" data-control="fan" role="switch" aria-checked="false" aria-label="Toggle ceiling fan"></button></div>
+<div class="device"><div class="device-icon">▣</div><div class="device-copy"><b>Television</b><small id="tvLabel"></small></div><button class="switch" data-control="tv" role="switch" aria-checked="false" aria-label="Toggle television"></button></div>
+<div class="device"><div class="device-icon">❄</div><div class="device-copy"><b>Air conditioner</b><small id="acLabel"></small></div><button class="switch" data-control="ac" role="switch" aria-checked="false" aria-label="Toggle air conditioner"></button></div>
+<div class="device"><div class="device-icon">▤</div><div class="device-copy"><b>Smart curtains</b><small id="curtainLabel"></small></div><button class="switch" data-control="curtains" role="switch" aria-checked="false" aria-label="Toggle curtains"></button></div>
+<div class="group-title">Temperature</div>
+<div class="temp-box">
+<div class="range-row"><span>Target temperature</span><output id="tempValue">22°C</output></div>
+<input id="temperature" type="range" min="16" max="30" value="22" aria-label="Target temperature">
+</div>
+<div class="quick-actions"><button class="quick" id="allOn">Turn <span class="l">everything </span>on</button><button class="quick" id="allOff">Turn <span class="l">everything </span>off</button></div>
+<div class="status"><span>Connected devices</span><b id="deviceCount">0 / 6 active</b></div>
+</div><i class="homebar"></i></div></aside>
+</main>
+</div>
+
+<script>
+(function(){
+const canvas=document.getElementById('scene'),host=canvas.parentElement;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setClearColor(0x000000,0);
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene();
+
+// Fixed isometric camera: yaw .68 rad, orthographic (no perspective distortion).
+const camera=new THREE.OrthographicCamera(-8,8,5,-5,.1,100);
+const YAW=.68,EL=.5,TARGET=new THREE.Vector3(0,2.2,0);
+camera.position.set(TARGET.x+40*Math.sin(YAW)*Math.cos(EL),TARGET.y+40*Math.sin(EL),TARGET.z+40*Math.cos(YAW)*Math.cos(EL));
+camera.lookAt(TARGET);
+
+scene.add(new THREE.HemisphereLight(0xc9d8ed,0x3b4144,1.15));
+const key=new THREE.DirectionalLight(0xdfe6ea,2.1);
+key.position.set(-5,11,8);key.castShadow=true;key.shadow.mapSize.set(1536,1536);
+Object.assign(key.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});
+key.shadow.bias=-.0004;scene.add(key);
+
+// Muted industrial palette taken from the warehouse reference.
+const M=(c,r=.8,m=0,x={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},x));
+const mat={
+slab:M('#252d30',.9),floor:M('#59635f',.85),wall:M('#47565b',.92),side:M('#3f4d52',.92),
+steel:M('#a9bbbb',.45,.35),roof:M('#8c9f9c',.7,.2),rib:M('#6f8380',.7),unit:M('#b9c6c2',.55),
+duct:M('#5f7a82',.6),dark:M('#1d2326',.45),lane:M('#a89c52',.9),
+sofa:M('#5d6a6e',.95),carton:M('#c7a77a',.95),wood:M('#8a6a49',.65),cream:M('#d8d4c8',.85),
+rug:M('#7d8480',1),plant:M('#58755a',.9),pot:M('#6f5a44',.7),metal:M('#8b9499',.3,.7),
+glass:M('#86b9d0',.16,.1,{transparent:true,opacity:.35}),
+sky:M('#9fc4d2',1,0,{emissive:'#6f9fb4',emissiveIntensity:.55}),
+curtain:M('#8a6a5c',1)
+};
+const conduit=M('#d9a93a',.4,.3,{emissive:'#d9a93a',emissiveIntensity:.15});
+const spotMat=M('#f2eadb',.4,0,{emissive:'#ffe3b0',emissiveIntensity:0});
+const shadeMat=M('#d8d4c8',.85,0,{emissive:'#ffc879',emissiveIntensity:0});
+const acMat=M('#d8d9d6',.48,0,{emissive:'#18364a',emissiveIntensity:0});
+const ledMat=M('#2a2a22',.4,0,{emissive:'#ffd447',emissiveIntensity:.6});
+const acLed=M('#16262d',.4,0,{emissive:'#8bc8e8',emissiveIntensity:0});
+const tvLed=M('#222',.4,0,{emissive:'#d9534f',emissiveIntensity:.8});
+const panelScr=M('#15262b',.3,0,{emissive:'#3f8fa0',emissiveIntensity:.35});
+
+const room=new THREE.Group();scene.add(room);
+function B(w,h,d,m,x,y,z,p=room){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+function C(r1,r2,h,m,x,y,z,p=room,s=24){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,s),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+
+// Soft contact shadow under the slab.
+{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,10,64,64,64);
+r.addColorStop(0,'rgba(0,0,0,.55)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128);
+const t=new THREE.CanvasTexture(c),p=new THREE.Mesh(new THREE.PlaneGeometry(17,14),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));
+p.rotation.x=-Math.PI/2;p.position.y=-.34;scene.add(p)}
+
+// Base slab, floor and perimeter edge bars.
+B(9.35,.24,7.35,mat.slab,0,-.18,0);
+B(9,.16,7,mat.floor,0,-.02,0);
+B(9.1,.05,.1,mat.steel,0,.09,3.5);B(.1,.05,7.1,mat.steel,4.5,.09,0);
+for(let x=-3.7;x<=3.8;x+=.5)B(.28,.012,.06,mat.lane,x,.065,3.0);
+for(let z=-2.6;z<=2.9;z+=.5)B(.06,.012,.28,mat.lane,4.25,.065,z);
+
+// Cutaway walls with steel seams, baseboards and rails.
+B(9,4.35,.16,mat.wall,0,2.22,-3.42);
+B(.16,4.35,7,mat.side,-4.42,2.22,0);
+B(9.1,.13,.18,mat.steel,0,4.43,-3.42);B(.18,.13,7.1,mat.steel,-4.42,4.43,0);
+B(9,.28,.05,mat.dark,0,.28,-3.32);B(.05,.28,7,mat.dark,-4.32,.28,0);
+for(const x of[-4.42,-.4,4.45])B(.09,4.3,.1,mat.steel,x,2.2,-3.38);
+for(const z of[-3.38,-1.1,1.15,3.4])B(.1,4.3,.09,mat.steel,-4.42,2.2,z);
+for(const [x,z] of[[4.45,-3.42],[4.45,3.45],[-4.42,3.45]])B(.1,4.3,.1,mat.steel,x,2.2,z);
+B(.1,.1,6.9,mat.steel,4.45,4.43,0);B(8.9,.1,.1,mat.steel,0,4.43,3.45);
+
+// Cutaway roof: L-shaped strip with ribs, rooftop unit and duct (as in the reference).
+B(9.3,.16,1.1,mat.roof,0,4.55,-3.0);B(.9,.16,6,mat.roof,-4.1,4.55,.55);
+for(let x=-4.2;x<=4.3;x+=.5)B(.04,.02,1.1,mat.rib,x,4.64,-3.0);
+for(let z=-2.2;z<=3.3;z+=.5)B(.9,.02,.04,mat.rib,-4.1,4.64,z);
+B(1.7,.45,.9,mat.unit,1.9,4.86,-3.0);B(1.5,.3,.7,mat.duct,-2.5,4.78,-3.0);
+const roofFans=[1.5,2.3].map(x=>{C(.3,.3,.04,mat.dark,x,5.1,-3.0);const g=new THREE.Group();g.position.set(x,5.13,-3.0);room.add(g);
+B(.5,.025,.07,mat.unit,0,0,0,g);B(.07,.025,.5,mat.unit,0,0,0,g);return g});
+
+// Window with sky, glass, steel frame, rod and curtains.
+B(2.65,1.85,.01,mat.sky,-2.25,2.65,-3.335);B(2.65,1.85,.05,mat.glass,-2.25,2.65,-3.30);
+B(2.8,.09,.1,mat.steel,-2.25,3.61,-3.27);B(2.8,.09,.1,mat.steel,-2.25,1.69,-3.27);
+B(.09,2,.1,mat.steel,-3.65,2.65,-3.27);B(.09,2,.1,mat.steel,-.85,2.65,-3.27);B(.055,1.9,.1,mat.steel,-2.25,2.65,-3.25);
+B(3.7,.05,.05,mat.metal,-2.25,3.8,-3.14);
+const curL=B(.55,2.15,.14,mat.curtain,-3.7,2.62,-3.16),curR=B(.55,2.15,.14,mat.curtain,-.8,2.62,-3.16);
+
+// Wall art.
+B(1.15,1.05,.08,mat.wood,.7,3.05,-3.28);B(.98,.88,.035,mat.cream,.7,3.05,-3.23);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.24,.045,8,28),M('#b58b55',.5,.3));ring.position.set(.7,3.05,-3.2);room.add(ring);
+
+// Sofa (carton-tan cushions echo the reference pallets).
+const sz=-2.5;
+B(3.15,.48,1.12,mat.sofa,-.35,.48,sz);B(3.15,1.18,.34,mat.sofa,-.35,1.18,sz-.45);
+B(.38,.85,1.12,mat.sofa,-1.92,.82,sz);B(.38,.85,1.12,mat.sofa,1.22,.82,sz);
+for(let i=0;i<3;i++)B(.86,.17,.78,mat.carton,-1.15+i*.82,.82,sz+.02);
+for(let i=0;i<2;i++){const c=B(.88,.72,.2,mat.carton,-1.15+i*1.12,1.42,sz-.25);c.rotation.z=i?-.06:.06}
+
+// Rug, coffee table, vase.
+B(4.4,.035,2.7,mat.rug,0,.015,-.4);
+B(2.35,.14,1.12,mat.wood,0,.72,-.6);
+for(const x of[-.92,.92])for(const z of[-.32,.32])B(.09,.62,.09,mat.dark,x,.38,-.6+z);
+C(.18,.24,.48,mat.cream,-.65,1.03,-.6);C(.1,.14,.18,mat.cream,-.65,1.35,-.6);
+
+// TV on console.
+B(2.45,.48,.55,mat.wood,2.7,.34,-2.65);
+B(2.15,1.25,.12,mat.dark,2.7,1.55,-3.26);
+const tc=document.createElement('canvas');tc.width=256;tc.height=144;const tx=tc.getContext('2d');
+const tvTex=new THREE.CanvasTexture(tc);tvTex.colorSpace=THREE.SRGBColorSpace;
+const tvMat=M('#05080c',.25,0,{emissive:'#ffffff',emissiveMap:tvTex,emissiveIntensity:0});
+B(1.98,1.08,.035,tvMat,2.7,1.56,-3.19);
+B(.05,.05,.02,tvLed,3.6,.98,-3.195);
+const tvGlow=new THREE.PointLight(0x4d8acb,0,5,2);tvGlow.position.set(2.7,1.7,-2.6);room.add(tvGlow);
+function drawTV(t){const g=tx.createLinearGradient(0,0,256,144);g.addColorStop(0,`hsl(${200+Math.sin(t*.4)*30},70%,34%)`);g.addColorStop(1,`hsl(${260+Math.cos(t*.3)*30},65%,22%)`);
+tx.fillStyle=g;tx.fillRect(0,0,256,144);tx.fillStyle='rgba(255,255,255,.2)';tx.beginPath();tx.arc(128+Math.sin(t)*70,72+Math.cos(t*1.3)*30,26,0,7);tx.fill();tvTex.needsUpdate=true}
+drawTV(0);
+
+// Floor lamp.
+C(.3,.3,.08,mat.metal,-3.45,.1,-.45);C(.035,.035,1.75,mat.metal,-3.45,.95,-.45);C(.34,.18,.42,shadeMat,-3.45,1.95,-.45);
+const lampLight=new THREE.PointLight(0xffc879,0,7,2);lampLight.position.set(-3.45,1.78,-.45);room.add(lampLight);
+
+// Exposed joists, ceiling spots and gold smart-network conduit.
+B(8.9,.1,.12,mat.steel,.02,4.4,-1.05);B(8.9,.1,.12,mat.steel,.02,4.4,.6);
+const spots=[];
+for(const x of[-2.5,0,2.5]){C(.18,.18,.06,mat.metal,x,4.33,.6);C(.13,.13,.02,spotMat,x,4.29,.6);
+const l=new THREE.PointLight(0xffe3b0,0,8,2);l.position.set(x,4.0,.6);room.add(l);spots.push(l)}
+B(8.7,.06,.06,conduit,0,4.28,-1.75);C(.03,.03,2.4,conduit,-4.28,3.08,-1.75);
+
+// Wall smart hub panel with blinking LED (the "alarm column" counterpart).
+B(.07,.5,.36,mat.dark,-4.30,1.6,-1.75);B(.02,.3,.24,panelScr,-4.26,1.56,-1.75);B(.03,.04,.04,ledMat,-4.26,1.78,-1.75);
+
+// Ceiling fan.
+const fan=new THREE.Group();fan.position.set(0,4.16,-1.05);room.add(fan);
+C(.16,.2,.25,mat.metal,0,0,0,fan,20);C(.03,.03,.2,mat.metal,0,.2,0,fan);
+for(let i=0;i<4;i++){const a=new THREE.Group();a.rotation.y=i*Math.PI/2;fan.add(a);B(1.05,.055,.24,mat.wood,.55,0,0,a)}
+C(.14,.14,.08,mat.metal,0,-.15,0,fan);
+const fanCap=null;
+
+// Wall air conditioner on the left wall (long axis along the wall) + airflow streaks.
+B(.28,.42,1.05,acMat,-4.18,3.3,2.15);B(.16,.04,.85,mat.steel,-4.08,3.07,2.15);B(.02,.04,.04,acLed,-4.03,3.4,1.78);
+const acLight=new THREE.PointLight(0x8bc8e8,0,4,2);acLight.position.set(-3.7,2.9,2.15);room.add(acLight);
+const airMat=new THREE.MeshBasicMaterial({color:0x8bc8e8,transparent:true,opacity:.55});
+const air=new THREE.Group();room.add(air);air.visible=false;
+const streaks=[];for(let i=0;i<18;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.28,.015,.015),airMat);air.add(m);streaks.push({m,ph:i/18,dz:(i%6-2.5)*.15})}
+
+// Plant.
+C(.28,.35,.52,mat.pot,3.7,.27,-.15);
+for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.19,16,12),mat.plant);
+l.position.set(3.7+Math.cos(i*.9)*.28,.85+(i%3)*.16,-.15+Math.sin(i*.9)*.22);l.scale.set(.65,1.8,.48);l.rotation.z=(i-3)*.18;l.castShadow=true;room.add(l)}
+
+const states={lights:false,lamp:false,fan:false,tv:false,ac:false,curtains:false};
+const $=s=>document.querySelector(s);
+function sync(){
+ const n=Object.values(states).filter(Boolean).length,t=$('#temperature').value;
+ $('#deviceCount').textContent=n+' / 6 active';
+ $('#lightLabel').textContent=(states.lights?'On':'Off')+' · Ceiling spots';
+ $('#lampLabel').textContent=(states.lamp?'On':'Off')+' · Floor lamp';
+ $('#fanLabel').textContent=states.fan?'On · Spinning':'Off · Living room';
+ $('#tvLabel').textContent=states.tv?'On · Display active':'Off · 55 inch display';
+ $('#acLabel').textContent=states.ac?'On · Cooling to '+t+'°C':'Off · Cooling';
+ $('#curtainLabel').textContent=states.curtains?'Closed · Window':'Open · Window';
+ for(const k in states){const b=document.querySelector('[data-control="'+k+'"]');b.setAttribute('aria-checked',String(states[k]))}
+ spots.forEach(l=>l.intensity=states.lights?26:0);spotMat.emissiveIntensity=states.lights?1.8:0;
+ lampLight.intensity=states.lamp?16:0;shadeMat.emissiveIntensity=states.lamp?1.1:0;
+ tvMat.emissiveIntensity=states.tv?1:0;tvGlow.intensity=states.tv?7:0;tvLed.emissive.set(states.tv?'#6bd68a':'#d9534f');
+ acMat.emissiveIntensity=states.ac?.4:0;acLed.emissiveIntensity=states.ac?1.2:0;acLight.intensity=states.ac?4:0;air.visible=states.ac;
+ conduit.emissiveIntensity=n?.9:.15;
+ $('#sceneStatus').textContent=n?n+' device'+(n>1?'s':'')+' active':'Smart controls';
+}
+document.querySelectorAll('[data-control]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.control;states[k]=!states[k];sync()}));
+$('#temperature').addEventListener('input',e=>{$('#tempValue').textContent=e.target.value+'°C';states.ac=true;sync()});
+$('#allOn').addEventListener('click',()=>{for(const k in states)states[k]=true;sync()});
+$('#allOff').addEventListener('click',()=>{for(const k in states)states[k]=false;sync()});
+
+function resize(){
+ const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
+ renderer.setSize(w,h,false);
+ const s=Math.min(w/12.4,h/10.4),hw=w/(2*s),hh=h/(2*s);
+ Object.assign(camera,{left:-hw,right:hw,top:hh,bottom:-hh});camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);resize();
+
+const clock=new THREE.Clock();let T=0,fanV=0,rfV=0,cur=0,lastTV=0;
+function tick(){
+ requestAnimationFrame(tick);if(document.hidden)return;
+ const dt=Math.min(clock.getDelta(),.05),k=RM?.3:1;T+=dt;
+ fanV+=((states.fan?6:0)-fanV)*Math.min(1,dt*2);fan.rotation.y+=fanV*dt*k;
+ rfV+=((states.ac?9:0)-rfV)*Math.min(1,dt*2);roofFans.forEach(g=>g.rotation.y+=rfV*dt*k);
+ cur+=((states.curtains?1:0)-cur)*Math.min(1,dt*3);const s=1+2.2*cur,w=.55*s;
+ curL.scale.x=s;curL.position.x=-3.975+w/2;curR.scale.x=s;curR.position.x=-.505-w/2;
+ ledMat.emissiveIntensity=.35+.65*(.5+.5*Math.sin(T*4));
+ if(states.tv&&T-lastTV>.06){drawTV(T);lastTV=T}
+ if(states.ac)streaks.forEach(o=>{const u=(o.ph+T*.45*k)%1;o.m.position.set(-3.95+u*1.7,2.95-u*u*1.5,2.15+o.dz*(1+u));o.m.scale.setScalar(Math.sin(Math.PI*u)+.05)});
+ renderer.render(scene,camera);
+}
+const sc=document.querySelector('.phone .control-card'),ph=document.querySelector('.phone');
+let seen=false,nudging=false;
+function chk(){const more=sc.scrollHeight-sc.clientHeight-sc.scrollTop>8;ph.classList.toggle('has-more',more);ph.classList.toggle('hint',more&&!seen)}
+sc.addEventListener('scroll',()=>{if(!nudging&&sc.scrollTop>10)seen=true;chk()},{passive:true});
+['wheel','touchstart','pointerdown'].forEach(e=>sc.addEventListener(e,()=>{seen=true;nudging=false;chk()},{passive:true}));
+new ResizeObserver(chk).observe(sc);
+setTimeout(()=>{if(seen||RM||sc.scrollHeight-sc.clientHeight<24)return;nudging=true;sc.scrollTo({top:100,behavior:'smooth'});setTimeout(()=>{sc.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{nudging=false;chk()},700)},900)},1200);
+chk();sync();tick();
+})();
+</script>
+<script>const reportFrameHeight=()=>parent.postMessage({type:"smart-living-frame-height",height:document.documentElement.scrollHeight},location.origin);new ResizeObserver(reportFrameHeight).observe(document.body);addEventListener("load",reportFrameHeight);addEventListener("resize",reportFrameHeight);reportFrameHeight();</script></body>
+</html>

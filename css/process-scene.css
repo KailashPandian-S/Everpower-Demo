@@ -1,0 +1,150 @@
+.epRestore {
+  --tracker-edge: 17%;
+  --active-step: 0;
+  color: #e9e9e7;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.epRestore .canvas { padding: clamp(16px, 2vw, 24px) 17px 8px; }
+.epRestore canvas { display: block; width: 100%; max-width: min(54rem, 90svh); height: auto; margin-inline: auto; aspect-ratio: 800 / 380; }
+
+.epRestore .rail, .epRestore .labels {
+  display: grid;
+  grid-template-columns: var(--tracker-edge) minmax(0, 1fr) var(--tracker-edge) minmax(0, 1fr) var(--tracker-edge);
+}
+
+.epRestore .rail {
+  --rail-height: 55px;
+  --track-height: 10px;
+  position: relative;
+  align-items: center;
+  height: var(--rail-height);
+  margin-top: 10px;
+}
+
+.epRestore .base {
+  position: absolute;
+  inset: 50% calc(var(--tracker-edge) / 2) auto;
+  height: var(--track-height);
+  transform: translateY(-50%);
+  overflow: hidden;
+  border: 1px solid #3f4548;
+  border-radius: 2px;
+  background: #24272a;
+}
+
+.epRestore .progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--active-step) * 25%);
+  border-right: 2px solid #ffe399;
+  background: linear-gradient(180deg, #a6842d, #cfab43 20%, #c3a03b 80%, #8b702c);
+  transition: width .85s cubic-bezier(.2, .8, .2, 1);
+}
+
+.epRestore .progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, #fff8b955 50%, transparent 80%);
+  animation: process-ribbon-shimmer 2.6s linear infinite;
+}
+
+.epRestore .finished .progress::after { animation: none; opacity: 0; }
+.epRestore:not(.in-view) .progress::after { animation-play-state: paused; }
+
+@keyframes process-ribbon-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.epRestore .step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--rail-height);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.epRestore .step:focus-visible { outline: 1px solid #ffd447; outline-offset: 2px; }
+
+.epRestore .checkpoint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 17px;
+  transform: translate(-50%, -50%);
+  background: #101113;
+  box-shadow: 1px 0 #62686b;
+  transition: height .45s, background-color .45s, box-shadow .45s;
+}
+
+.epRestore .on .checkpoint { height: 30px; background: #ffe39a; box-shadow: 0 0 14px #ffd447; }
+
+.epRestore .number {
+  position: relative;
+  z-index: 1;
+  padding: 4px 7px;
+  border: 1px solid #62686b;
+  border-radius: 2px;
+  background: #222527;
+  color: #d1d3cf;
+  font: 11px monospace;
+  transition: color .4s, background-color .4s, border-color .4s, box-shadow .4s;
+}
+
+.epRestore .on .number { border-color: #ffe5a2; background: #ffd447; color: #171816; box-shadow: 0 0 12px #ffd44744; }
+.epRestore .past .number { border-color: #ceb568; background: #a98c3c; color: #171816; }
+.epRestore .step:hover .number { border-color: #ffd447; }
+
+.epRestore .labels {
+  justify-items: center;
+  margin-top: 4px;
+  color: #8b8e91;
+  text-align: center;
+  font-size: .6875rem;
+  line-height: 1.5;
+}
+
+.epRestore .labels span { max-width: 12ch; cursor: pointer; text-wrap: balance; overflow-wrap: anywhere; transition: color .4s; }
+.epRestore:lang(en) .labels span { max-width: 8.5ch; }
+.epRestore .labels .on { color: #ffd447; }
+.epRestore .labels .past { color: #d6c8a0; }
+
+.epRestore .process-detail {
+  max-width: 60ch;
+  margin: 36px auto 0;
+  padding: 8px 14px;
+  border: 1px solid #77633e;
+  border-radius: 6px;
+  background: #191713;
+  color: #cbc9c1;
+  text-align: center;
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+.epRestore .process-detail > p:first-child { white-space: pre-line; }
+.epRestore .step-output { margin-top: 5px; color: #e8cb84; font-weight: 600; }
+
+@media (max-width: 600px) {
+  .epRestore .process-detail { max-width: 22rem; padding-inline: 10px; }
+}
+
+@media (max-width: 760px) {
+  .epRestore .canvas { padding-inline: clamp(6px, 2.3vw, 14px); }
+  .epRestore .rail { --rail-height: 46px; --track-height: 7px; }
+  .epRestore .checkpoint { height: 14px; }
+  .epRestore .on .checkpoint { height: 24px; }
+  .epRestore .number { padding: 3px 5px; }
+  .epRestore .labels span { min-width: 0; padding-inline: 2px; }
+  .epRestore:lang(en) .labels span { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .epRestore *, .epRestore *::after { animation: none !important; transition: none !important; }
+}

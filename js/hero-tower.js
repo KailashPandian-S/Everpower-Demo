@@ -12,24 +12,27 @@
 
   const toggle = figure.querySelector('.tower-toggle');
   const [expandLabel, assembleLabel] = toggle.children;
-  const labels = [...scene.querySelectorAll('li')];
+  const labels = [...scene.querySelectorAll('.tower-scene ol li')];
+  const roofIndex = labels.length - 1;
+  const residentialIndex = roofIndex - 1;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const width = 10;
   const depth = 7;
   const floorHeight = 1.65;
-  const floorGap = 1.2;
+  const floorGap = 2.45 * .65;
   const entryHold = 2.65;
   const entryEnd = 5.1;
   const outerDistance = 95;
   const innerDistance = 40;
-  const hoverCap = 0.65;
+  const hoverCap = .65;
+  const fullExpansion = .865;
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = value => {
     const t = clamp(value);
     return t * t * (3 - 2 * t);
   };
 
-  // Equipment positions follow the seven furnished levels in the supplied reference.
+  // Furniture and plant positions follow the eight-level Main Building reference.
   const equipment = labels.map((_, level) => {
     const items = [];
     const add = (...box) => items.push(box);
@@ -91,6 +94,41 @@
         }
       }
       for (let i = 0; i < 2; i++) add(8, .9 + i * 1.6, 0, 1.1, 1.2, 1.18, '#586c72');
+    } else if (level === residentialIndex) {
+      // Low partitions keep the rooms visible through the glass.
+      add(4.85, .35, 0, .10, 3.25, 1.06, '#c5bdb0');
+      add(.35, 3.6, 0, 3.25, .10, 1.06, '#c5bdb0');
+      add(6.25, 3.6, 0, 3.35, .10, 1.06, '#c5bdb0');
+      for (let i = 0; i < 2; i++) {
+        const x = .72 + i * 4.83;
+        add(x, .62, 0, 2.55, 2.55, .22, '#aa8b69');
+        add(x + .08, .72, .22, 2.39, 2.35, .18, '#f0e8d7');
+        add(x + .12, 1.42, .40, 2.31, 1.55, .08, i ? '#7f9b9a' : '#b8a47f');
+        add(x + .20, .85, .40, .98, .48, .12, '#eee9dc');
+        add(x + 1.36, .85, .40, .98, .48, .12, '#eee9dc');
+        add(x, .55, 0, 2.55, .15, .78, '#a68f75');
+        add(x + 2.78, .65, 0, .62, .62, .48, '#b7a385');
+      }
+
+      // Living room, kitchen and dining area.
+      add(.55, 4.03, 0, 3.15, .83, .42, '#b9aa91');
+      add(.55, 4.03, .42, 3.15, .17, .36, '#cbbca4');
+      add(.55, 4.65, 0, .20, 1.55, .66, '#cbbca4');
+      add(.75, 4.85, 0, 1.1, 1.10, .42, '#b9aa91');
+      add(2.10, 5.28, 0, 1.35, .70, .25, '#a48b69');
+      add(3.85, 4.48, 0, .35, 1.55, .45, '#a98e6d');
+      add(3.9, 4.65, .45, .12, 1.18, .68, '#344b53');
+      add(8.75, 4.0, 0, .72, 2.35, .76, '#c2b9a5');
+      add(8.80, 4.15, .76, .59, .62, .04, '#82a1a4');
+      add(8.80, 5.42, .76, .59, .62, .04, '#495d60');
+      add(5.65, 4.72, 0, 1.72, 1.07, .60, '#a88c69');
+      for (const row of [0, 1]) {
+        for (const x of [5.76, 6.67]) {
+          const y = 4.17 + row * 1.8;
+          add(x, y, 0, .52, .45, .38, '#9cac9f');
+          add(x, y + row * .31, .38, .52, .10, .29, '#9cac9f');
+        }
+      }
     } else {
       for (let i = 0; i < 2; i++) add(.8 + i * 3, .8, 0, 2.3, 2, .63, '#b4c0b6');
       add(7.8, 1, 0, 1.4, 2, .9, '#809da6');
@@ -100,7 +138,7 @@
   });
 
   let introTime = reducedMotion.matches ? entryEnd : 0;
-  let expansion = reducedMotion.matches ? 0 : 1;
+  let expansion = reducedMotion.matches ? 0 : fullExpansion;
   let locked = null;
   let pointer = null;
   let bounds;
@@ -125,7 +163,7 @@
     introTime = entryEnd;
     locked = value || null;
     if (!locked) pointer = null;
-    const fullyExpanded = locked === 1;
+    const fullyExpanded = locked === fullExpansion;
     toggle.setAttribute('aria-expanded', String(fullyExpanded));
     expandLabel.hidden = fullyExpanded;
     assembleLabel.hidden = !fullyExpanded;
@@ -149,10 +187,10 @@
   scene.addEventListener('pointerleave', () => { pointer = null; });
   scene.addEventListener('click', event => {
     const distance = distanceToTower(scenePoint(event));
-    const target = distance === 0 ? 1 : distance < innerDistance ? .65 : distance < outerDistance ? .30 : 0;
+    const target = distance === 0 ? fullExpansion : distance < innerDistance ? .65 : distance < outerDistance ? .30 : 0;
     setExpansion(target);
   });
-  toggle.addEventListener('click', () => setExpansion(locked === 1 ? 0 : 1));
+  toggle.addEventListener('click', () => setExpansion(locked === fullExpansion ? 0 : fullExpansion));
   document.addEventListener('click', event => {
     if (locked && !figure.contains(event.target)) setExpansion(0);
   });
@@ -223,13 +261,14 @@
     const hover = still ? 0 : hoverCap * smooth(1 - distance / outerDistance);
     const easing = still ? 1 : 1 - Math.exp(-delta * 4);
     const intro = !still && introTime < entryEnd;
-    if (intro) expansion = 1 - smooth((introTime - entryHold) / (entryEnd - entryHold));
+    if (intro) expansion = fullExpansion * (1 - smooth((introTime - entryHold) / (entryEnd - entryHold)));
     else expansion += ((locked ?? hover) - expansion) * easing;
     tiltX += ((near && !still ? clamp(pointer.x / w) - .5 : 0) - tiltX) * easing;
     tiltY += ((near && !still ? clamp(pointer.y / h) - .5 : 0) - tiltY) * easing;
 
     const labelRoom = w > 430 ? 106 : w < 340 ? 76 : 88;
-    const fullHeight = 6 * (floorHeight + floorGap) + 6.1;
+    // Fit the full stack before projecting so expansion keeps one scale and ground anchor.
+    const fullHeight = roofIndex * (floorHeight + floorGap) + 7;
     const scale = Math.max(1, Math.min((w - labelRoom - 12) / 13.4, (h - 40) / fullHeight));
     const centerX = (w - labelRoom + 5) * .5;
     const centerY = h - 20 - 2.9 * scale;
@@ -242,7 +281,7 @@
     bounds = {
       left: centerX - 6.4 * scale,
       right: centerX + 6.4 * scale,
-      top: centerY - (levels[6] + 3.2) * scale,
+      top: centerY - (levels[roofIndex] + 3.2) * scale,
       bottom: centerY + 2.9 * scale
     };
 
@@ -326,6 +365,35 @@
       context.restore();
     }
 
+    function fireEquipment(z) {
+      box(.55, 5.35, z, 1.75, 1.25, .92, '#9a6660');
+      line([[.7, 5.38, z + .62], [2.1, 5.38, z + .62]], '#e2a69a', 1.1);
+      box(2.65, 5.58, z, 1.15, .66, .42, '#b64c40');
+      box(3.03, 5.58, z + .42, .42, .66, .22, '#bd8072');
+      box(4.15, 5.7, z, .76, .48, .35, '#a55249');
+      line([[2.3, 5.95, z + .32], [7.95, 5.95, z + .32], [7.95, depth, z + .32]], '#cf6555', 1.5);
+      box(5.25, .55, z, .66, .23, .88, '#a6584d');
+      dot(...project(5.58, .79, z + .72), 1.1, '#e8ad87');
+    }
+
+    function fireFloor(z) {
+      const ceiling = z + floorHeight - .39;
+      const red = '#cf6858';
+      line([[7.95, depth, z + .15], [7.95, depth, ceiling]], red, 1.3);
+      line([[7.95, depth, ceiling], [7.95, 5.85, ceiling], [1.05, 5.85, ceiling],
+        [1.05, 3.2, ceiling], [8.3, 3.2, ceiling]], red, 1.35);
+      line([[5.8, 5.85, ceiling], [5.8, 5, ceiling]], red, 1.2);
+      for (const [x, y] of [[2.15, 5.85], [5.8, 5], [7, 3.2], [2.4, 3.2]]) {
+        line([[x, y, ceiling], [x, y, ceiling - .15]], '#b95d50', 1.25);
+        line([[x - .13, y, ceiling - .15], [x + .13, y, ceiling - .15]], '#ead6bf', 1.35);
+      }
+      box(9.55, 5.7, z + .12, .31, .54, .83, '#a84d42');
+      line([[9.55, 6.25, z + .36], [9.86, 6.25, z + .36]], '#e6a799', .7);
+      const detector = project(5.1, 5.7, z + floorHeight - .22);
+      dot(...detector, 2, '#dfdbcc');
+      dot(...detector, .9, '#9a6158');
+    }
+
     function roof(z) {
       for (let i = 0; i < 2; i++) {
         context.save();
@@ -353,11 +421,15 @@
 
     polygon([[-.55, -.55, -.3], [width + .55, -.55, -.3], [width + .55, depth + .55, -.3], [-.55, depth + .55, -.3]], '#283433', '#80948988');
     let riserTop = 0;
+    let fireRiserTop = 0;
 
     levels.forEach((height, index) => {
       const reveal = intro ? smooth((introTime - .08 - index * .26) / .72) : 1;
       if (reveal <= 0) return;
-      if (reveal > .9) riserTop = height;
+      if (reveal > .9) {
+        riserTop = height;
+        if (index > 0 && index < roofIndex) fireRiserTop = height + floorHeight - .39;
+      }
       const z = height + (1 - reveal) * .65;
       context.globalAlpha = reveal;
 
@@ -405,7 +477,7 @@
         }
       }
 
-      if (index === 6) roof(z);
+      if (index === roofIndex) roof(z);
       else {
         const top = z + floorHeight - .18;
         for (const x of [.05, width - .16]) {
@@ -422,6 +494,9 @@
         glass(z);
       }
 
+      if (index === 0) fireEquipment(z);
+      else if (index < roofIndex) fireFloor(z);
+
       if (expansion > .35) {
         context.globalAlpha = reveal * smooth((expansion - .35) / .45);
         const [x, y] = project(width, 0, z + .4);
@@ -433,7 +508,7 @@
         context.stroke();
         context.fillStyle = '#d9bd76';
         context.font = '700 9.5px Inter, Arial, sans-serif';
-        context.fillText(index === 0 ? 'B1' : index === 6 ? 'RF' : '0' + index, labelX, y - 5);
+        context.fillText(index === 0 ? 'B1' : index === roofIndex ? 'RF' : '0' + index, labelX, y - 5);
         context.fillStyle = '#d5dcd3';
         context.font = '11px Inter, Arial, sans-serif';
         context.fillText(labels[index].textContent, labelX, y + 9, w - labelX - 3);
@@ -453,6 +528,12 @@
         context.shadowBlur = 0;
         for (let i = 0; i < 4; i++) pulse(plumbing, time * .12 + i / 4, '#a0e8f6', 1.65);
       }
+    }
+
+    if (fireRiserTop > 0) {
+      const riser = [[7.95, depth, .32], [7.95, depth, fireRiserTop]];
+      line(riser, '#763a34', 3);
+      line(riser, '#e06353', 1.55);
     }
 
     if (!still) schedule();

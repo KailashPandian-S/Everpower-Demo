@@ -1,0 +1,12 @@
+#fire-protection .fire-animation { margin-top: clamp(24px, 4vw, 48px); color: #e9e9e7; }
+#fire-protection .fire-stage { position: relative; width: 100%; height: clamp(347px, 59.2vw, 663px); overflow: hidden; }
+#fire-protection .fire-stage canvas { display: block; width: 100%; height: 100%; }
+#fire-protection .fire-legend { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+#fire-protection .fire-status { min-height: 18px; color: #e8cb84; text-align: center; font: 10px var(--body); letter-spacing: 1.4px; }
+#fire-protection .fire-legend { gap: 20px; color: #a9a9a1; font-size: 11px; }
+#fire-protection .fire-legend span { display: flex; align-items: center; gap: 6px; }
+#fire-protection .fire-legend i { width: 7px; height: 7px; border-radius: 50%; background: #da6251; }
+#fire-protection .fire-legend span:nth-child(2) i { background: #9bdef4; }
+#fire-protection .fire-legend span:nth-child(3) i { background: #ffab55; }
+#fire-protection .fire-status { margin-block: 8px; }
+@media (max-width: 600px) { #fire-protection .fire-stage { height: clamp(306px, 87.7vw, 479px); } #fire-protection .fire-legend { gap: 12px; } }

@@ -1,0 +1,76 @@
+.why-section { --why-warning: #ee9891; border-bottom: 1px solid var(--line); }
+.why-intro { margin-bottom: clamp(36px, 5vw, 68px); }
+.why-slogan { margin-top: clamp(24px, 3vw, 42px); font-size: clamp(1.65rem, 3.9vw, 3.5rem); }
+:is(:lang(ta), :lang(hi)) .why-slogan { font-size: clamp(1.25rem, 3.25vw, 2.95rem); }
+.why-lead { display: block; margin-bottom: clamp(6px, 1vw, 12px); color: var(--ink); }
+.why-outcomes { display: flex; flex-wrap: wrap; align-items: baseline; gap: .03em .23em; }
+.why-changing { display: grid; min-width: 0; max-width: 100%; color: var(--gold); }
+.why-word { grid-area: 1 / 1; opacity: 0; overflow-wrap: anywhere; animation: why-rotate 13.5s var(--ease) infinite; }
+.why-word:first-child { opacity: 1; }
+.why-word:nth-child(2) { animation-delay: -9s; }
+.why-word:nth-child(3) { animation-delay: -4.5s; }
+.why-intro:not(.in-view) .why-word, .page-hidden .why-word { animation-play-state: paused; }
+@keyframes why-rotate {
+  0%, 24% { opacity: 1; transform: translateY(0); }
+  28% { opacity: 0; transform: translateY(-.18em); }
+  90% { opacity: 0; transform: translateY(-.18em); }
+  95% { opacity: 0; transform: translateY(.18em); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.why-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3.5vw, 44px); }
+.why-example { --why-accent: var(--why-warning); min-width: 0; }
+.why-example[data-why-model="engineered"] { --why-accent: var(--gold); }
+.why-stage, .why-example figcaption { width: 92%; margin-inline: auto; }
+.why-stage { position: relative; overflow: hidden; border: 1px solid #42484a; border-radius: 8px; background: radial-gradient(ellipse at 50% 48%, #3b474e, #22292e 48%, #131719 80%); }
+.why-example[data-why-model="late"] .why-stage { border-color: #a05454; box-shadow: 0 0 0 1px #a0545429; }
+.why-example .why-illustration { display: block; width: 100%; height: auto; aspect-ratio: 760 / 540; fill: none; stroke: none; stroke-width: 1; }
+.why-example .marker { cursor: pointer; transition: opacity .25s; }
+.why-example .marker.off { opacity: 0; pointer-events: none; }
+.why-example .marker use { pointer-events: none; }
+.why-example .marker:focus-visible { outline: none; }
+.why-example .marker:focus-visible .ring { opacity: 1; stroke: white; stroke-width: 2; animation: none; }
+.why-example .ring { transform-origin: center; transform-box: fill-box; animation: why-ring 3s ease-out infinite; }
+.why-example .wire { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.why-example .current { fill: none; stroke: #e0bb88; stroke-width: 2; stroke-dasharray: 8 100; animation: why-current 3s linear infinite; }
+.why-example .water, .why-example .future .route { stroke-dasharray: 5 14; animation: why-water 1.8s linear infinite; }
+.why-example .air { animation: why-air 3s ease-out infinite; }
+.why-example .drip { animation: why-drop 1.8s linear infinite; }
+.why-example .pool { transform-origin: 380px 437px; animation: why-pool 3s ease-in-out infinite; }
+.why-example .future { opacity: 0; pointer-events: none; transition: opacity .5s; }
+.why-example .future.active { opacity: 1; }
+.why-example .future.active .block { animation: why-block 2.5s ease-in-out infinite; }
+.why-example .future.active .purifier-stream { animation: why-purifier-stream 3s ease-in-out infinite; }
+.why-example .purifier-water { transform-box: fill-box; transform-origin: center bottom; }
+.why-example .future.active .purifier-water { animation: why-purifier-fill 3s ease-in-out infinite; }
+.why-example .facade-screen { transition: opacity .5s; }
+.why-example .why-stage.reveal .facade-screen { opacity: .13; }
+.why-stage:not(.is-visible) *, .page-hidden .why-stage * { animation-play-state: paused !important; }
+.why-purifier-label { display: none; position: absolute; top: 10px; left: 10px; max-width: calc(100% - 20px); padding: 4px 8px; border: 1px solid #71818a; border-radius: 4px; background: #18232bf5; color: #eef2f1; font-size: .875rem; line-height: 1.35; pointer-events: none; }
+.why-stage:has(.future.active) .why-purifier-label { display: block; }
+.why-reset { position: absolute; right: 10px; bottom: 10px; min-height: 40px; padding: 5px 10px; border: 1px solid #5a5d60; border-radius: 4px; background: #101113eb; color: var(--ink); font-size: .875rem; }
+.why-reset:hover { border-color: var(--why-accent); }
+.why-example figcaption { margin-top: 28px; container-type: inline-size; }
+.why-example h3 { font-size: clamp(.875rem, 4.6cqi, 1.45rem); color: var(--why-accent); }
+.why-points { list-style: none; padding: 0; margin: 14px 0 0; }
+.why-point { display: grid; min-height: 52px; grid-template-columns: 25px 1fr; gap: 8px; align-items: center; padding: 11px 8px 11px 1px; border-top: 1px solid var(--line); color: #dcdbd5; font-size: .9375rem; }
+.why-example[data-why-model="late"] .why-point { color: var(--why-accent); }
+.why-point .why-point-icon { width: 18px; height: 18px; align-self: center; color: var(--why-accent); }
+.why-summary { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 28px; padding-top: 20px; margin-top: 24px; border-top: 1px solid var(--line); }
+.why-summary p { color: var(--muted); max-width: 64ch; }
+@keyframes why-current { to { stroke-dashoffset: -216; } }
+@keyframes why-water { to { stroke-dashoffset: -38; } }
+@keyframes why-ring { 0% { opacity: .8; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.65); } }
+@keyframes why-drop { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 90% { transform: translateY(33px); opacity: 1; } 100% { transform: translateY(33px); opacity: 0; } }
+@keyframes why-pool { 50% { transform: scale(1.06); } }
+@keyframes why-block { 50% { opacity: .45; } }
+@keyframes why-purifier-stream { 0%, 64% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes why-purifier-fill { 0% { transform: scaleY(.12); } 65%, 92% { transform: scaleY(1); } 100% { transform: scaleY(.12); } }
+@keyframes why-air { 0% { opacity: 0; translate: 0 0; } 25% { opacity: .65; } 100% { opacity: 0; translate: 0 9px; } }
+@media (max-width: 760px) {
+  .why-compare { grid-template-columns: 1fr; gap: 44px; }
+  .why-summary { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .why-word { animation: none !important; }
+  .why-stage * { animation: none !important; transition: none !important; }
+}
